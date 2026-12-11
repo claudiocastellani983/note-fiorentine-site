@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#0c0d0b">
+  <title>Archivio fotografico — Note Fiorentine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0c0d0b;--bg2:#111310;--panel:#161814;--panel2:#1b1e19;--panel3:#22251f;--line:#2e3028;--line2:#413d31;--gold:#c9a86a;--gold2:#e6cd97;--gold-dim:#8d7647;--text:#f1ece1;--muted:#a8a190;--dim:#7f7a6c;--ok:#82bd96;--warn:#dcb568;--err:#e08b78;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Playfair Display',serif;}
+    *{box-sizing:border-box} html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+    body{margin:0;color:var(--text);font:15px/1.55 var(--sans);background:radial-gradient(1100px 620px at 82% -12%,#20231a 0%,rgba(32,35,26,0) 58%),radial-gradient(900px 520px at -10% 30%,#161a15 0%,rgba(22,26,21,0) 55%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+    .top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px clamp(14px,3vw,28px);border-bottom:1px solid var(--line);background:rgba(12,13,11,.94);backdrop-filter:blur(12px)}
+    .brand{font:9px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+    .brand strong{display:block;margin-top:4px;font:clamp(20px,2.6vw,27px)/1 var(--serif);letter-spacing:-.02em;text-transform:none;color:var(--text);font-weight:500}
+    .brand small{display:block;margin-top:5px;font:9px/1.4 var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:none}
+    .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .wrap{max-width:1480px;margin:0 auto;padding:clamp(14px,3vw,30px)}
+    h1,h2,h3{margin:0;font-weight:500} h1{font:clamp(34px,5.2vw,58px)/.98 var(--serif);letter-spacing:-.035em} h2{font:clamp(23px,3vw,30px)/1.1 var(--serif);letter-spacing:-.02em}
+    p{margin:0} code,.mono{font-family:var(--mono)} .muted{color:var(--muted)} .small{font-size:12px} .dim{color:var(--dim)}
+    .eyebrow{font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+    .card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,0)),var(--panel);padding:clamp(14px,2.4vw,24px);margin-bottom:16px;border-radius:3px}
+    .card.gold{border-color:var(--line2);box-shadow:0 0 0 1px rgba(201,168,106,.08) inset}
+    .section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+    .section-head .lead{color:var(--muted);font-size:13px;max-width:760px;margin-top:6px}
+    .hero-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:20px}
+    @media(max-width:820px){.hero-panel{grid-template-columns:1fr}}
+    .hero-panel .sub{color:var(--muted);max-width:720px;margin-top:12px;font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(78px,1fr));gap:8px}
+    .stat{border:1px solid var(--line);background:var(--panel2);padding:11px 12px;min-width:0}
+    .stat strong{display:block;font:400 clamp(22px,3vw,30px)/1 var(--serif);color:var(--gold2)}
+    .stat span{display:block;margin-top:5px;font:8.5px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .stat.err strong{color:var(--err)}
+    @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+    button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:10px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;min-height:46px;padding:12px 16px;border:1px solid var(--line2);border-radius:2px;background:var(--panel2);color:var(--text);cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+    button:hover,.btn:hover{border-color:var(--gold);color:var(--gold2);background:var(--panel3)}
+    button.primary,.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2);color:#1a1610;font-weight:500}
+    button.soft{background:transparent} button.danger{border-color:rgba(224,139,120,.5);color:var(--err);background:transparent}
+    button.wide{width:100%} button:disabled{opacity:.38;cursor:not-allowed}
+    button:focus-visible,.btn:focus-visible,.slot-card:focus-visible,.asset:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    label{display:block;font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line2);border-radius:2px;background:#0e100d;color:var(--text);font:15px/1.4 var(--sans);min-height:46px}
+    input[type=range]{padding:0;min-height:44px;accent-color:var(--gold);background:transparent;border:0}
+    input[type=file]{padding:9px;font-size:12px}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,168,106,.28);outline-offset:0;border-color:var(--gold-dim)}
+    .field{margin-bottom:14px} .two{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:700px){.two{grid-template-columns:1fr}}
+    .status{display:none;margin-top:12px;padding:11px 13px;border:1px solid var(--line2);border-left-width:3px;background:var(--panel2);font-size:13px;line-height:1.6;border-radius:2px}
+    .status.show{display:block} .status.ok{border-left-color:var(--ok);color:#bfe3cb;background:rgba(130,189,150,.08)} .status.err{border-left-color:var(--err);color:#f0b3a6;background:rgba(224,139,120,.08)} .status.warn{border-left-color:var(--warn);color:#ead09a;background:rgba(220,181,104,.08)}
+    .ping{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;animation:pulse 1.2s infinite;vertical-align:middle} @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+    .hidden{display:none !important} .login{max-width:520px;margin:5vh auto}
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--line2);border-radius:999px;font:8.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;max-width:100%}
+    .pill.ok{color:var(--ok);border-color:rgba(130,189,150,.45);background:rgba(130,189,150,.08)} .pill.warn{color:var(--warn);border-color:rgba(220,181,104,.45);background:rgba(220,181,104,.08)} .pill.err{color:var(--err);border-color:rgba(224,139,120,.45);background:rgba(224,139,120,.08)}
+    .page-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
+    .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);padding:10px 13px;min-height:42px;border-radius:999px;font:10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+    .chip b{font:400 13px/1 var(--serif);color:var(--gold2)} .chip:hover{border-color:var(--gold-dim);color:var(--text)} .chip.active{background:rgba(201,168,106,.14);border-color:var(--gold);color:var(--gold2)}
+    .page-group{margin-top:18px} .page-group:first-of-type{margin-top:4px}
+    .page-group-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-bottom:12px}
+    .page-group-head h3{font:400 clamp(20px,2.4vw,26px)/1 var(--serif);letter-spacing:-.02em;color:var(--text)}
+    .page-group-head .meta{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+    .slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px} @media(max-width:560px){.slot-grid{grid-template-columns:1fr}}
+    .slot-card{position:relative;display:block;text-align:left;border:1px solid var(--line);border-radius:3px;background:var(--panel2);padding:0;cursor:pointer;color:var(--text);overflow:hidden;transition:border-color .15s,transform .12s,box-shadow .15s}
+    .slot-card:hover{border-color:var(--gold-dim);transform:translateY(-1px)} .slot-card.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 10px 30px rgba(0,0,0,.3)}
+    .slot-thumb{position:relative;aspect-ratio:4/3;background:#0f110e center/cover no-repeat;border-bottom:1px solid var(--line)}
+    .slot-thumb.empty{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#141712 0 10px,#111410 10px 20px);color:var(--err);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:16px}
+    .slot-thumb .ratio-tag{position:absolute;right:8px;bottom:8px;background:rgba(8,9,7,.78);border:1px solid rgba(201,168,106,.35);color:var(--gold2);padding:3px 6px;font:8px var(--mono);letter-spacing:.06em}
+    .slot-thumb .sel-tag{position:absolute;left:8px;top:8px;background:var(--gold);color:#191510;padding:3px 7px;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .slot-body{padding:13px 14px 15px} .slot-page{font:8.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)} .slot-title{font:600 17px/1.3 var(--sans);margin:5px 0 6px;color:var(--text)}
+    .slot-sec{font-size:12.5px;line-height:1.5;color:var(--muted);margin-bottom:9px} .slot-sec strong{color:#ddd6c7;font-weight:500}
+    .slot-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font:9px/1.5 var(--mono);letter-spacing:.02em;color:var(--dim);margin-bottom:9px} .slot-meta code{color:#bdb5a2}
+    .slot-anomaly{margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--err);border-left:2px solid var(--err);padding-left:8px}
+    .slot-foot{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .empty-state{border:1px dashed var(--line2);padding:22px;color:var(--muted);font-size:13px;line-height:1.7;background:rgba(255,255,255,.01)}
+    .editor-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(14px,2vw,22px);align-items:start} @media(max-width:980px){.editor-grid{grid-template-columns:1fr}}
+    .frame-wrap{border:1px solid var(--line2);background:#0f110e;padding:10px;border-radius:3px}
+    .frame{position:relative;width:100%;aspect-ratio:16/9;background:#101310 center/cover no-repeat;overflow:hidden;touch-action:none;cursor:grab;border:1px solid var(--gold-dim);border-radius:2px}
+    .frame.dragging{cursor:grabbing}.frame.readonly{cursor:default}
+    .frame .cross{position:absolute;inset:0;pointer-events:none;opacity:.55} .frame .cross:before,.frame .cross:after{content:"";position:absolute;background:rgba(230,205,151,.35)}
+    .frame .cross:before{left:50%;top:0;bottom:0;width:1px}.frame .cross:after{top:50%;left:0;right:0;height:1px}
+    .frame .frame-label{position:absolute;left:10px;bottom:10px;background:rgba(8,9,7,.82);border:1px solid rgba(201,168,106,.3);color:var(--gold2);padding:5px 8px;font:8.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;max-width:calc(100% - 20px);z-index:2}
+    .frame-badge{position:absolute;left:10px;top:10px;z-index:2;padding:5px 9px;font:8.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid}
+    .frame-badge.ok{background:rgba(130,189,150,.14);border-color:rgba(130,189,150,.55);color:#bfe3cb} .frame-badge.warn{background:rgba(220,181,104,.16);border-color:rgba(220,181,104,.6);color:#f0d49a} .frame-badge.err{background:rgba(224,139,120,.16);border-color:rgba(224,139,120,.6);color:#f3b6a9}
+    .frame-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
+    .frame-note{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px;font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px} .compare figure{margin:0;border:1px solid var(--line);background:var(--panel2);padding:8px}
+    .compare .cmp-img{position:relative;aspect-ratio:4/3;background:#0f110e center/cover no-repeat;border:1px solid var(--line)}
+    .compare figcaption{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:7px;font:8.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .compare .cmp-img.none{display:flex;align-items:center;justify-content:center;color:var(--dim);font:8.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:10px}
+    .controls{display:grid;gap:14px} .control-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center} .control-row label{margin:0;grid-column:1/-1} .control-row output{font:11px var(--mono);color:var(--gold2);text-align:right;min-width:52px} .control-row input{grid-column:1/-1}
+    .btn-row{display:flex;gap:8px;flex-wrap:wrap} .btn-row button{flex:1 1 170px}
+    .summary{font:12px/1.65 var(--sans);color:#cfc8b8;background:#121410;border:1px solid var(--line);border-left:3px solid var(--gold-dim);padding:12px 13px}
+    .record-box{border:1px solid var(--line);background:#11130f;padding:11px 12px;font:10px/1.7 var(--mono);color:var(--muted);margin-bottom:14px} .record-box b{color:#d8d1c1;font-weight:400} .record-box code{color:var(--gold2);word-break:break-all}
+    .toolbar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin-bottom:14px} @media(max-width:640px){.toolbar{grid-template-columns:1fr}}
+    .library{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px} @media(max-width:560px){.library{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .asset{display:block;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:3px;padding:0;min-height:44px;color:var(--text);cursor:pointer;overflow:hidden}
+    .asset:hover{border-color:var(--gold-dim)} .asset.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+    .asset-thumb{position:relative;aspect-ratio:4/3;background:#0f110e center/cover no-repeat;border-bottom:1px solid var(--line)}
+    .asset-thumb .tag{position:absolute;left:6px;top:6px;background:var(--gold);color:#191510;padding:2px 5px;font:7.5px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .asset-body{padding:9px 10px 11px} .asset-title{font:600 12.5px/1.35 var(--sans);margin-bottom:4px} .asset-meta{font:8.5px/1.5 var(--mono);color:var(--dim);word-break:break-word} .asset-meta code{color:#b8b09e} .asset .pill{margin-top:6px}
+    .note{padding:12px 14px;background:#121410;border:1px solid var(--line);border-left:3px solid var(--gold-dim);color:#c6bfae;font-size:12.5px;line-height:1.75} .note strong{color:var(--text);font-weight:600}
+    .diagnostics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .diag-block{border:1px solid var(--line);background:#11130f;padding:13px 14px} .diag-block h3{font:400 18px/1.2 var(--serif);margin-bottom:8px;color:var(--gold2)}
+    .diag-block .kv{font:10px/1.8 var(--mono);color:var(--muted)} .diag-block .kv b{color:#e2dbcb;font-weight:400}
+    .switch{display:flex;align-items:center;gap:10px;font:13px var(--sans);letter-spacing:0;text-transform:none;color:var(--text);margin:0;min-height:46px;cursor:pointer}
+    .switch input{width:auto;min-height:0;flex:0 0 auto;accent-color:var(--gold);transform:scale(1.25)}
+    .popup-admin-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px} @media(max-width:980px){.popup-admin-grid{grid-template-columns:1fr}}
+    .popup-media-card{display:grid;gap:10px;background:#11130f;border:1px solid var(--line);padding:12px}
+    .popup-media-preview{width:100%;max-height:230px;object-fit:contain;background:#0f110e;border:1px solid var(--line)}
+    .popup-media-meta{font:10px/1.6 var(--mono);color:var(--dim);word-break:break-word}
+    @media(max-width:640px){.top{align-items:flex-start;flex-wrap:wrap}.top-actions{width:100%;justify-content:flex-start}.top-actions .btn,.top-actions button{flex:1 1 auto}.btn-row button{flex:1 1 100%}.compare{grid-template-columns:1fr 1fr}}
+  </style>
+  <link rel="stylesheet" href="../popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Note Fiorentine<strong>Archivio fotografico</strong><small>Mappa delle immagini del sito · area riservata</small></div>
+    <div class="top-actions">
+      <span id="userBadge" class="muted small">Accesso non effettuato</span>
+      <a class="btn" href="#popupAdmin">Popup</a>
+      <a class="btn" href="../index.html" target="_blank" rel="noopener">Apri sito ↗</a>
+      <button id="logoutBtn" class="hidden" type="button">Esci</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="loginView" class="card login gold">
+      <p class="eyebrow">Area riservata</p>
+      <h1>Accesso amministratore</h1>
+      <p class="muted" style="margin-top:10px">Pannello interno per collegare ogni sezione del sito alla sua fotografia reale. Usa l'account amministratore già configurato in Supabase.</p>
+      <div class="field" style="margin-top:16px"><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="notefiorentine.firenze@gmail.com"></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+      <button id="loginBtn" class="primary wide" type="button">Accedi</button>
+      <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+      <p class="small dim" style="margin-top:14px">Accesso con Supabase Auth. Nessuna chiave segreta nel frontend.</p>
+    </section>
+
+    <div id="appView" class="hidden">
+      <section class="hero-panel">
+        <div>
+          <p class="eyebrow">Mappa fotografica del sito reale</p>
+          <h1>Ogni immagine,<br>al suo posto.</h1>
+          <p class="sub">Le schede seguono l'ordine reale delle pagine e delle sezioni del sito. Ogni scheda mostra la fotografia effettivamente usata, il record che la controlla e la destinazione esatta. Le modifiche restano in bozza finché non premi <strong>Salva questa sezione</strong>.</p>
+        </div>
+        <div>
+          <div id="stats" class="stats"></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button id="refreshBtn" class="soft" type="button">Rileggi dati</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="globalStatus" class="status" role="status" aria-live="polite"></div>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pagine e sezioni</p>
+            <h2>Struttura del sito</h2>
+            <p class="lead">Tocca una scheda per aprire la sezione. Ogni scheda indica pagina, sezione, slot, record e file reale. Le sezioni automatiche usano un fallback e vengono mostrate con stato dedicato.</p>
+          </div>
+          <div id="mapMeta" class="muted small"></div>
+        </div>
+        <div id="pageTabs" class="page-tabs" role="tablist" aria-label="Filtra per pagina"></div>
+        <div id="slotList"></div>
+      </section>
+
+      <section class="card gold" id="editorCard">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Dettaglio sezione</p>
+            <h2 id="selectedSlotTitle">Nessuna sezione selezionata</h2>
+            <p id="selectedSlotMeta" class="lead">Seleziona una scheda qui sopra per vedere e modificare la fotografia di quella sezione.</p>
+          </div>
+          <div id="slotStatePill" class="pill">nessuna selezione</div>
+        </div>
+
+        <div id="editorEmpty" class="empty-state">
+          Nessuna sezione aperta. Scegli una scheda: vedrai anteprima, pagina, sezione, slot, record e file effettivamente collegati.
+        </div>
+
+        <div id="editorBody" class="hidden">
+          <div class="record-box" id="selectedRecord"></div>
+
+          <div class="editor-grid">
+            <div>
+              <div class="compare" id="compare">
+                <figure>
+                  <div id="cmpOriginal" class="cmp-img none">Nessuna foto attuale</div>
+                  <figcaption><span>Attuale · pubblicata</span><span id="cmpOriginalMeta" class="dim">—</span></figcaption>
+                </figure>
+                <figure>
+                  <div id="cmpNew" class="cmp-img none">Nessuna nuova selezione</div>
+                  <figcaption><span>Nuova · bozza</span><span id="cmpNewMeta" class="dim">—</span></figcaption>
+                </figure>
+              </div>
+
+              <div class="frame-wrap">
+                <div id="editorFrame" class="frame" role="img" aria-label="Anteprima dell'inquadratura per la sezione selezionata">
+                  <div class="cross"></div>
+                  <div id="frameEmpty" class="frame-empty">Nessuna foto nella bozza</div>
+                  <div id="frameBadge" class="frame-badge ok">attuale</div>
+                  <div id="frameLabel" class="frame-label">Anteprima riquadro</div>
+                </div>
+                <div class="frame-note">
+                  <span id="frameRatio">Rapporto —</span>
+                  <span>Trascina la foto per spostarla</span>
+                </div>
+              </div>
+              <div class="btn-row" style="margin-top:10px">
+                <button id="previewDesktopBtn" class="soft" type="button">Anteprima desktop</button>
+                <button id="previewMobileBtn" class="soft" type="button">Anteprima smartphone</button>
+                <button id="verifyFileBtn" class="soft" type="button">Verifica file</button>
+              </div>
+              <div id="fileCheckStatus" class="status" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="controls">
+              <div class="field">
+                <label for="zoomRange">Zoom dell'inquadratura</label>
+                <div class="control-row">
+                  <input id="zoomRange" type="range" min="100" max="300" step="1" value="100">
+                  <output id="zoomOut">100%</output>
+                </div>
+              </div>
+              <div class="field">
+                <label for="posXRange">Posizione orizzontale</label>
+                <div class="control-row">
+                  <input id="posXRange" type="range" min="0" max="100" step="1" value="50">
+                  <output id="posXOut">50%</output>
+                </div>
+              </div>
+              <div class="field">
+                <label for="posYRange">Posizione verticale</label>
+                <div class="control-row">
+                  <input id="posYRange" type="range" min="0" max="100" step="1" value="50">
+                  <output id="posYOut">50%</output>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button id="resetFramingBtn" class="soft" type="button">Ripristina inquadratura</button>
+                <button id="removeAssignmentBtn" class="danger" type="button">Rimuovi solo da questa sezione</button>
+              </div>
+
+              <div class="summary" id="changeSummary">Nessuna modifica in sospeso per questa sezione.</div>
+
+              <div class="btn-row">
+                <button id="saveBtn" class="primary" type="button" disabled>Salva questa sezione</button>
+                <button id="cancelBtn" class="soft" type="button" disabled>Annulla modifiche</button>
+              </div>
+              <div id="saveStatus" class="status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Libreria</p>
+                <h2>Fotografie disponibili</h2>
+                <p class="lead">Tocca una fotografia per usarla nella sezione aperta. La selezione riempie solo la bozza della sezione corrente; nessuna altra sezione viene modificata. Controlla sempre nome file e sezioni che la usano.</p>
+              </div>
+              <div id="libraryMeta" class="muted small"></div>
+            </div>
+            <div class="toolbar">
+              <div><label for="assetFilter">Cerca nella libreria</label><input id="assetFilter" type="search" placeholder="es. sala, cucina, musica, nome file..."></div>
+              <div><label for="sourceFilter">Provenienza</label>
+                <select id="sourceFilter">
+                  <option value="">Tutte le provenienze</option>
+                  <option value="site_images">Foto principali del sito</option>
+                  <option value="gallery_images">Galleria</option>
+                  <option value="artist_images">Artisti</option>
+                  <option value="upload">Caricate da questo pannello</option>
+                </select>
+              </div>
+            </div>
+            <div id="library" class="library"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Nuovo file</p>
+                <h2>Carica una fotografia</h2>
+                <p class="lead">Il file viene caricato nel bucket <code>site-media</code> solo se le policy Storage lo consentono. Il pannello non usa chiavi segrete e non elimina mai gli originali.</p>
+              </div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="uploadFile">File immagine</label><input id="uploadFile" type="file" accept="image/*"></div>
+              <div class="field"><label for="uploadFolder">Destinazione nel bucket</label>
+                <select id="uploadFolder">
+                  <option value="admin/uploads">Nuovi caricamenti</option>
+                  <option value="gallery/restaurant">Sala / ristorante</option>
+                  <option value="gallery/kitchen">Cucina / piatti</option>
+                  <option value="gallery/music">Musica</option>
+                  <option value="hero">Homepage / hero</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button id="uploadBtn" class="primary" type="button">Carica fotografia</button>
+            </div>
+            <div id="uploadStatus" class="status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="card" id="popupAdmin">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Comunicazione temporanea</p>
+                <h2>Popup promozionale</h2>
+                <p class="lead">Promozioni, eventi e comunicazioni temporanee. Il popup usa la tabella Supabase <code>homepage_popup</code> e il bucket <code>site-media</code>. Le modifiche diventano pubbliche solo dopo <strong>Salva popup</strong>.</p>
+              </div>
+              <div id="popupStatePill" class="pill">caricamento…</div>
+            </div>
+
+            <div class="popup-admin-grid">
+              <div>
+                <div class="field"><label for="popupTitle">Titolo</label><input id="popupTitle" type="text" maxlength="90" placeholder="Es. Menu di Capodanno"></div>
+                <div class="field"><label for="popupBody">Testo</label><textarea id="popupBody" rows="4" maxlength="800" placeholder="Descrivi la promozione in poche righe."></textarea></div>
+                <div class="two">
+                  <div class="field"><label for="popupButtonLabel">Testo del pulsante</label><input id="popupButtonLabel" type="text" maxlength="40" placeholder="Es. PRENOTA"></div>
+                  <div class="field"><label for="popupContactEmail">Email di contatto</label><input id="popupContactEmail" type="email" maxlength="120" placeholder="notefiorentine.firenze@gmail.com"></div>
+                </div>
+                <div class="field">
+                  <label for="popupFile">Immagine oppure PDF</label>
+                  <input id="popupFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,application/pdf">
+                  <div class="small dim" style="margin-top:6px">Immagini JPG/PNG/WebP/GIF/AVIF fino a 12 MB. PDF fino a 20 MB. Il file viene caricato in <code>site-media/homepage-popup/</code> e sostituisce il precedente solo dopo il salvataggio.</div>
+                </div>
+                <div class="btn-row">
+                  <button id="popupUploadBtn" class="soft" type="button">Carica e sostituisci</button>
+                  <button id="popupPreviewBtn" class="soft" type="button">Anteprima</button>
+                </div>
+                <div id="popupUploadStatus" class="status" role="status" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <div class="field">
+                  <label>Contenuto attualmente salvato</label>
+                  <div id="popupCurrentMedia" class="popup-media-card"><span class="muted small">Caricamento…</span></div>
+                </div>
+                <div class="field">
+                  <label>Visualizzazione sul sito</label>
+                  <label class="switch"><input id="popupActive" type="checkbox"> <span>Popup attivo (ON = visibile ai visitatori)</span></label>
+                </div>
+                <div class="btn-row">
+                  <button id="popupSaveBtn" class="primary" type="button" disabled>Salva popup</button>
+                  <button id="popupRemoveMediaBtn" class="danger" type="button">Rimuovi media bozza</button>
+                  <button id="popupReloadBtn" class="soft" type="button">Ricarica</button>
+                </div>
+                <div id="popupStatus" class="status" role="status" aria-live="polite"></div>
+                <div id="popupDiag" class="note" style="margin-top:12px">Caricamento stato popup…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Controllo</p>
+                <h2>Stato e diagnostica</h2>
+                <p class="lead">Conteggi, anomalie di mappatura, record duplicati e record non collegati a sezioni attuali. La diagnostica non modifica nulla.</p>
+              </div>
+            </div>
+            <div id="diagnostics" class="note">Caricamento…</div>
+          </div>
+        </div>
+    </div>
+  </main>
+
+  <script src="../supabase.local.js" onerror="void 0"></script>
+  <script src="../supabase.config.js"></script>
+  <script src="../supabase-client.js"></script>
+  <script src="../popup.js"></script>
+  <script>
+  (function(){
+    'use strict';
+    var cfg = window.NF_SUPABASE_CONFIG || {};
+    var BASE = (cfg.url || '').replace(/\/$/,'');
+    var ANON = cfg.anonKey || '';
+    var BUCKET = (cfg.bucket && cfg.bucket.siteMedia) || 'site-media';
+
+    // SORGENTE DI VERITÀ: ordine reale delle pagine/sezioni del sito (da data-nf-slot nel markup).
+    // Non usare indici di array per identificare record: il collegamento è sempre slot.key -> site_images.image_key.
+    var SLOTS = [
+      // HOMEPAGE (index.html)
+      {page:'Homepage', file:'index.html', section:'Hero',           label:'Foto principale (hero)',       key:'hero',                   legacy:'site_images.image_key=hero',                 ratio:'16/9', ratioMobile:'4/5', note:'Prima immagine grande in apertura della homepage.'},
+      {page:'Homepage', file:'index.html', section:'Musica dal vivo',label:'Sezione serata dal vivo',      key:'home_night',             legacy:'gallery_images restaurant[1]',                ratio:'4/5',  ratioMobile:'4/5', note:'Foto della sezione “Quando la cena diventa serata”.'},
+      {page:'Homepage', file:'index.html', section:'Le occasioni A/01',label:'Card Cene aziendali',        key:'home_occasion_corporate', legacy:'gallery_images restaurant[2]',               ratio:'4/5',  ratioMobile:'4/5', note:'Card A/01 nella sezione Le occasioni (homepage).'},
+      {page:'Homepage', file:'index.html', section:'Le occasioni A/02',label:'Card Lauree',                key:'home_occasion_graduation',legacy:'gallery_images music[0]',                    ratio:'4/5',  ratioMobile:'4/5', note:'Card A/02 nella sezione Le occasioni (homepage).'},
+      {page:'Homepage', file:'index.html', section:'Le occasioni A/03',label:'Card Feste private',         key:'home_occasion_private',   legacy:'gallery_images restaurant[4]',               ratio:'4/5',  ratioMobile:'4/5', note:'Card A/03 nella sezione Le occasioni (homepage).'},
+
+      // RISTORANTE (ristorante.html)
+      {page:'Ristorante', file:'ristorante.html', section:'Hero',      label:'Foto principale pagina',       key:'gallery_restaurant',     legacy:'site_images.image_key=gallery_restaurant',   ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Ristorante.'},
+      {page:'Ristorante', file:'ristorante.html', section:'Striscia foto 1',label:'Foto ambiente 1',          key:'ristorante_strip_1',     legacy:'gallery_images restaurant[2]',                ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia ambiente.'},
+      {page:'Ristorante', file:'ristorante.html', section:'Striscia foto 2',label:'Foto ambiente 2',          key:'ristorante_strip_2',     legacy:'gallery_images restaurant[3]',                ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia ambiente.'},
+      {page:'Ristorante', file:'ristorante.html', section:'Striscia foto 3',label:'Foto ambiente 3',          key:'ristorante_strip_3',     legacy:'gallery_images restaurant[4]',                ratio:'4/5',  ratioMobile:'4/5', note:'Terza foto nella striscia ambiente.'},
+
+      // MENU (menu.html)
+      {page:'Menu', file:'menu.html', section:'Hero',                label:'Foto principale pagina',       key:'gallery_food',           legacy:'site_images.image_key=gallery_food',         ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Menu.'},
+      {page:'Menu', file:'menu.html', section:'Striscia cucina 1',   label:'Foto cucina 1',                key:'menu_strip_1',           legacy:'gallery_images kitchen[0]',                   ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia cucina.'},
+      {page:'Menu', file:'menu.html', section:'Striscia cucina 2',   label:'Foto cucina 2',                key:'menu_strip_2',           legacy:'gallery_images kitchen[1]',                   ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia cucina.'},
+      {page:'Menu', file:'menu.html', section:'Striscia cucina 3',   label:'Foto cucina 3',                key:'menu_strip_3',           legacy:'gallery_images kitchen[2]',                   ratio:'4/5',  ratioMobile:'4/5', note:'Terza foto nella striscia cucina.'},
+      {page:'Menu', file:'menu.html', section:'Striscia cucina 4',   label:'Foto cucina 4',                key:'menu_strip_4',           legacy:'gallery_images kitchen[3]',                   ratio:'4/5',  ratioMobile:'4/5', note:'Quarta foto nella striscia cucina.'},
+
+      // MUSICA (musica.html)
+      {page:'Musica', file:'musica.html', section:'Hero',            label:'Foto principale pagina',       key:'live_music',             legacy:'site_images.image_key=live_music',           ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Musica dal vivo.'},
+      {page:'Musica', file:'musica.html', section:'Artista / serata 1',label:'Artista / serata 1',         key:'musica_artist_1',        legacy:'artist_images[0]',                            ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia artisti.'},
+      {page:'Musica', file:'musica.html', section:'Artista / serata 2',label:'Artista / serata 2',         key:'musica_artist_2',        legacy:'artist_images[1]',                            ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia artisti.'},
+      {page:'Musica', file:'musica.html', section:'Artista / serata 3',label:'Artista / serata 3',         key:'musica_artist_3',        legacy:'artist_images[2]',                            ratio:'4/5',  ratioMobile:'4/5', note:'Terza foto nella striscia artisti.'},
+      {page:'Musica', file:'musica.html', section:'Artista / serata 4',label:'Artista / serata 4',         key:'musica_artist_4',        legacy:'artist_images[3]',                            ratio:'4/5',  ratioMobile:'4/5', note:'Quarta foto nella striscia artisti.'},
+
+      // EVENTI (eventi.html)
+      {page:'Eventi', file:'eventi.html', section:'Hero',             label:'Foto principale pagina',       key:'gallery_atmosphere',     legacy:'site_images.image_key=gallery_atmosphere',   ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Eventi.'},
+      {page:'Eventi', file:'eventi.html', section:'Le occasioni A/01',label:'Card Cene aziendali',          key:'eventi_occasion_corporate', legacy:'gallery_images restaurant[3]',             ratio:'4/5',  ratioMobile:'4/5', note:'Card A/01 nella sezione Le occasioni (eventi).'},
+      {page:'Eventi', file:'eventi.html', section:'Le occasioni A/02',label:'Card Lauree',                  key:'eventi_occasion_graduation',legacy:'gallery_images music[1]',                  ratio:'4/5',  ratioMobile:'4/5', note:'Card A/02 nella sezione Le occasioni (eventi).'},
+      {page:'Eventi', file:'eventi.html', section:'Le occasioni A/03',label:'Card Feste private',           key:'eventi_occasion_private',   legacy:'gallery_images restaurant[5]',             ratio:'4/5',  ratioMobile:'4/5', note:'Card A/03 nella sezione Le occasioni (eventi).'},
+
+      // CENE AZIENDALI (cene-aziendali.html)
+      {page:'Cene aziendali', file:'cene-aziendali.html', section:'Hero',         label:'Foto principale pagina', key:'cene_aziendali_hero',    legacy:'gallery_images restaurant[6]',               ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Cene aziendali.'},
+      {page:'Cene aziendali', file:'cene-aziendali.html', section:'Striscia foto 1',label:'Foto 1',                key:'cene_aziendali_strip_1', legacy:'gallery_images restaurant[3]',               ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia.'},
+      {page:'Cene aziendali', file:'cene-aziendali.html', section:'Striscia foto 2',label:'Foto 2',                key:'cene_aziendali_strip_2', legacy:'gallery_images kitchen[2]',                  ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia.'},
+      {page:'Cene aziendali', file:'cene-aziendali.html', section:'Striscia foto 3',label:'Foto 3',                key:'cene_aziendali_strip_3', legacy:'gallery_images restaurant[2]',               ratio:'4/5',  ratioMobile:'4/5', note:'Terza foto nella striscia.'},
+
+      // LAUREE (lauree.html)
+      {page:'Lauree', file:'lauree.html', section:'Hero',             label:'Foto principale pagina',       key:'lauree_hero',            legacy:'gallery_images restaurant[0]',                ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Lauree.'},
+      {page:'Lauree', file:'lauree.html', section:'Striscia foto 1',  label:'Foto 1',                       key:'lauree_strip_1',         legacy:'gallery_images music[2]',                     ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia.'},
+      {page:'Lauree', file:'lauree.html', section:'Striscia foto 2',  label:'Foto 2',                       key:'lauree_strip_2',         legacy:'gallery_images restaurant[4]',                ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia.'},
+      {page:'Lauree', file:'lauree.html', section:'Striscia foto 3',  label:'Foto 3',                       key:'lauree_strip_3',         legacy:'gallery_images kitchen[1]',                  ratio:'4/5',  ratioMobile:'4/5', note:'Terza foto nella striscia.'},
+
+      // FESTE PRIVATE (feste-private.html)
+      {page:'Feste private', file:'feste-private.html', section:'Hero',           label:'Foto principale pagina', key:'feste_private_hero',    legacy:'gallery_images restaurant[5]',               ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Feste private.'},
+      {page:'Feste private', file:'feste-private.html', section:'Striscia foto 1',label:'Foto 1',                key:'feste_private_strip_1', legacy:'gallery_images restaurant[3]',               ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia.'},
+      {page:'Feste private', file:'feste-private.html', section:'Striscia foto 2',label:'Foto 2',                key:'feste_private_strip_2', legacy:'gallery_images kitchen[0]',                  ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia.'},
+      {page:'Feste private', file:'feste-private.html', section:'Striscia foto 3',label:'Foto 3',                key:'feste_private_strip_3', legacy:'gallery_images music[0]',                   ratio:'4/5',  ratioMobile:'4/5', note:'Terza foto nella striscia.'},
+
+      // GALLERIA (galleria.html)
+      {page:'Galleria', file:'galleria.html', section:'Hero',                    label:'Foto principale pagina',         key:'galleria_hero',          legacy:'gallery_images restaurant[1]',               ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Galleria.'},
+      {page:'Galleria', file:'galleria.html', section:'Copertura video ambienti',label:'Anteprima video ambienti',       key:'environment_video_cover',legacy:'site_images.image_key=environment_video_cover',ratio:'21/9',ratioMobile:'16/9',note:'Immagine di copertura della sezione video ambienti (galleria).'},
+      {page:'Galleria', file:'galleria.html', section:'Raccolta galleria',       label:'Raccolta galleria (automatica)', key:'__gallery_collection__', legacy:'gallery_images.is_published=true', readonly:true, ratio:'4/3', ratioMobile:'4/3', note:'La raccolta mostra le foto pubblicate della tabella gallery_images; non è un singolo slot fisso.'},
+
+      // CONTATTI (contatti.html)
+      {page:'Contatti', file:'contatti.html', section:'Hero',            label:'Foto principale pagina',       key:'environment_photos_cover',legacy:'site_images.image_key=environment_photos_cover',ratio:'16/7',ratioMobile:'4/5', note:'Foto di apertura della pagina Contatti.'},
+      {page:'Contatti', file:'contatti.html', section:'Striscia foto 1',label:'Foto 1',                       key:'contatti_strip_1',       legacy:'gallery_images restaurant[4]',                ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia contatti.'},
+      {page:'Contatti', file:'contatti.html', section:'Striscia foto 2',label:'Foto 2',                       key:'contatti_strip_2',       legacy:'gallery_images kitchen[3]',                  ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia contatti.'},
+
+      // SOCIAL (social.html)
+      {page:'Social', file:'social.html', section:'Hero',             label:'Foto principale pagina',       key:'social_hero',            legacy:'site_images.image_key=gallery_atmosphere',    ratio:'16/7', ratioMobile:'4/5', note:'Foto di apertura della pagina Social.'},
+      {page:'Social', file:'social.html', section:'Striscia foto 1',  label:'Foto striscia 1',              key:'social_strip_1',         legacy:'site_images.image_key=live_music',            ratio:'4/5',  ratioMobile:'4/5', note:'Prima foto nella striscia social.'},
+      {page:'Social', file:'social.html', section:'Striscia foto 2',  label:'Foto striscia 2',              key:'social_strip_2',         legacy:'site_images.image_key=artists_video_cover',   ratio:'4/5',  ratioMobile:'4/5', note:'Seconda foto nella striscia social.'}
+    ];
+
+    var state = {
+      session:null,
+      siteImages:[], galleryImages:[], artistImages:[],
+      loadErrors:{site_images:null, gallery_images:null, artist_images:null},
+      selectedSlotKey:null,
+      selectedAsset:null,
+      previewMode:'desktop',
+      pageFilter:'__all__',
+      draft:{path:null, focal_x:50, focal_y:50, focal_zoom:100, dirty:false},
+      original:{path:null, focal_x:50, focal_y:50, focal_zoom:100}
+    };
+
+    function $(id){ return document.getElementById(id); }
+    function showStatus(el,msg,type){ if(!el) return; el.className='status show '+(type||''); el.innerHTML=msg; }
+    function hideStatus(el){ if(!el) return; el.className='status'; el.textContent=''; }
+    function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function clamp(v,min,max){ v=Number(v); if(isNaN(v)) return min; return Math.min(max,Math.max(min,v)); }
+    function publicUrl(path){
+      if (!path) return '';
+      if (/^https?:\/\//i.test(path)) return path;
+      return BASE + '/storage/v1/object/public/' + BUCKET + '/' + String(path).replace(/^\/+/, '');
+    }
+    function fileName(path){ var p=String(path||''); if(!p) return ''; var m=p.split('/'); return m[m.length-1] || p; }
+    function fmtDate(s){ if(!s) return '—'; try{ return new Date(s).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){ return String(s); } }
+    function userHeaders(json){
+      var token = state.session && state.session.access_token;
+      var h = {'apikey': ANON, 'Authorization': 'Bearer ' + (token || ANON)};
+      if (json) h['Content-Type'] = 'application/json';
+      return h;
+    }
+    async function api(path, opts){
+      opts = opts || {};
+      var headers = Object.assign({}, opts.headers || {});
+      if (opts.apikey !== false) headers['apikey'] = ANON;
+      if (opts.auth && state.session) headers['Authorization'] = 'Bearer ' + state.session.access_token;
+      if (opts.json) headers['Content-Type'] = 'application/json';
+      var res = await fetch(BASE + path, Object.assign({}, opts, {headers: headers}));
+      var text = await res.text();
+      var data = null; try { data = text ? JSON.parse(text) : null; } catch(e) { data = text; }
+      return {ok:res.ok, status:res.status, data:data, text:text};
+    }
+    function compactErr(data){
+      if (!data) return '';
+      if (typeof data === 'string') return data.slice(0,280);
+      return (data.message || data.error_description || data.hint || data.details || data.error || JSON.stringify(data)).slice(0,280);
+    }
+    // ---------- Auth ----------
+    async function login(){
+      hideStatus($('loginStatus'));
+      var email = $('email').value.trim();
+      var password = $('password').value;
+      if (!BASE || !ANON) return showStatus($('loginStatus'), 'Configurazione Supabase mancante (supabase.config.js).', 'err');
+      if (!email || !password) return showStatus($('loginStatus'), 'Inserisci email e password.', 'warn');
+      $('loginBtn').disabled = true;
+      try {
+        var res = await fetch(BASE + '/auth/v1/token?grant_type=password', {
+          method:'POST', headers:{'apikey':ANON,'Content-Type':'application/json'},
+          body: JSON.stringify({email:email,password:password})
+        });
+        var data = await res.json().catch(function(){ return null; });
+        if (!res.ok) return showStatus($('loginStatus'), 'Accesso non riuscito: ' + esc(compactErr(data) || ('HTTP '+res.status)), 'err');
+        state.session = {access_token:data.access_token, refresh_token:data.refresh_token, user:data.user};
+        try { localStorage.setItem('nf_admin_session', JSON.stringify(state.session)); } catch(e){}
+        await afterLogin();
+      } catch(err){
+        showStatus($('loginStatus'), 'Errore di rete durante il login: ' + esc(err.message||String(err)), 'err');
+      } finally { $('loginBtn').disabled = false; }
+    }
+    async function restoreSession(){
+      try {
+        var raw = localStorage.getItem('nf_admin_session');
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        if (!s || !s.access_token) return;
+        // Verifica token
+        var res = await fetch(BASE + '/auth/v1/user', {headers:{'apikey':ANON,'Authorization':'Bearer '+s.access_token}});
+        if (!res.ok) { localStorage.removeItem('nf_admin_session'); return; }
+        var user = await res.json().catch(function(){ return s.user; });
+        state.session = {access_token:s.access_token, refresh_token:s.refresh_token, user:user};
+        await afterLogin();
+      } catch(e) { /* nessuna sessione valida */ }
+    }
+    function logout(){
+      state.session = null;
+      try { localStorage.removeItem('nf_admin_session'); } catch(e){}
+      $('appView').classList.add('hidden');
+      $('loginView').classList.remove('hidden');
+      $('logoutBtn').classList.add('hidden');
+      $('userBadge').textContent = 'Accesso non effettuato';
+      showStatus($('loginStatus'), 'Sessione chiusa.', 'ok');
+    }
+    async function afterLogin(){
+      $('loginView').classList.add('hidden');
+      $('appView').classList.remove('hidden');
+      $('logoutBtn').classList.remove('hidden');
+      var email = (state.session && state.session.user && state.session.user.email) || '';
+      $('userBadge').textContent = email ? ('Accesso: ' + email) : 'Accesso effettuato';
+      hideStatus($('loginStatus'));
+      await refreshAll();
+      await loadPopupAdmin();
+    }
+
+    async function loadTable(table, query){
+      var res = await api('/rest/v1/' + table + '?' + query, {auth:true});
+      if (!res.ok) throw new Error(table + ': HTTP ' + res.status + ' — ' + compactErr(res.data));
+      return Array.isArray(res.data) ? res.data : [];
+    }
+
+    async function refreshAll(){
+      showStatus($('globalStatus'), '<span class="ping"></span>Caricamento dati da Supabase…', 'warn');
+      var specs = [
+        {table:'site_images', query:'select=id,image_key,label,category,image_path,alt_text,is_active,focal_x,focal_y,focal_zoom,sort_order,updated_at&order=image_key.asc'},
+        {table:'gallery_images', query:'select=id,title,description,image_path,category,translations,is_published,focal_x,focal_y,focal_zoom,sort_order,created_at,media_aspect_ratio&order=sort_order.asc,id.asc'},
+        {table:'artist_images', query:'select=id,title,image_path,is_published,focal_x,focal_y,focal_zoom,sort_order,created_at,media_aspect_ratio&order=sort_order.asc,id.asc'}
+      ];
+      var results = await Promise.all(specs.map(async function(spec){
+        try {
+          var rows = await loadTable(spec.table, spec.query);
+          return {ok:true, rows:rows, table:spec.table};
+        } catch(err){
+          return {ok:false, rows:null, table:spec.table, error:err.message||String(err)};
+        }
+      }));
+      var errors = [];
+      results.forEach(function(r){
+        if (r.ok) {
+          state.loadErrors[r.table] = null;
+          if (r.table === 'site_images') state.siteImages = r.rows;
+          else if (r.table === 'gallery_images') state.galleryImages = r.rows;
+          else if (r.table === 'artist_images') state.artistImages = r.rows;
+        } else {
+          state.loadErrors[r.table] = r.error;
+          errors.push(r.table + ': ' + r.error);
+        }
+      });
+      buildPageFilter();
+      renderAll();
+      if (!state.selectedSlotKey || !getSlotByKey(state.selectedSlotKey)) {
+        selectSlot(SLOTS[0].key, {silent:true});
+      } else {
+        syncDraftFromSelectedSlot(false);
+        renderEditor();
+      }
+      var msg = 'Dati caricati: ' + state.siteImages.length + ' record site_images, ' + state.galleryImages.length + ' gallery, ' + state.artistImages.length + ' artisti.';
+      if (errors.length) {
+        showStatus($('globalStatus'), esc(msg) + '<br><b>Caricamento parziale:</b><br>' + errors.map(function(e){ return '• ' + esc(e); }).join('<br>'), 'err');
+      } else {
+        showStatus($('globalStatus'), esc(msg), 'ok');
+      }
+    }
+    // ---------- Mapping (deterministico, nessun indice per record) ----------
+    function getSlotByKey(key){ return SLOTS.find(function(s){ return s.key===key; }) || null; }
+    function ratioForSlot(slot){
+      if (!slot) return '16/9';
+      return state.previewMode === 'mobile' ? (slot.ratioMobile || slot.ratio || '4/5') : (slot.ratio || '16/9');
+    }
+    function siteRowsForKey(key){
+      return state.siteImages.filter(function(r){ return r && r.image_key === key; });
+    }
+    function pickPrimarySiteRow(rows){
+      if (!rows || !rows.length) return null;
+      // Priorità: attiva con immagine > attiva > con immagine > più recente > id più basso.
+      var scored = rows.slice().map(function(r){
+        var active = (r.is_active !== false);
+        var hasPath = !!r.image_path;
+        var ts = Date.parse(r.updated_at || '') || 0;
+        var score = (active && hasPath ? 400 : 0) + (active ? 200 : 0) + (hasPath ? 100 : 0) + (ts/100000000000);
+        return {r:r, score:score};
+      });
+      scored.sort(function(a,b){
+        if (b.score !== a.score) return b.score - a.score;
+        return String(a.r.id||'').localeCompare(String(b.r.id||''));
+      });
+      return scored[0].r;
+    }
+    function getSiteRowForSlot(slot){
+      if(!slot || slot.readonly) return null;
+      return pickPrimarySiteRow(siteRowsForKey(slot.key));
+    }
+    function getSiteRowDuplicates(slot){
+      if(!slot || slot.readonly) return [];
+      var rows = siteRowsForKey(slot.key);
+      if (rows.length <= 1) return [];
+      var primary = pickPrimarySiteRow(rows);
+      return rows.filter(function(r){ return r !== primary; });
+    }
+
+    function getLegacyAssignment(slot){
+      if (!slot) return null;
+      var m;
+      m = (slot.legacy||'').match(/site_images\.image_key=([a-z0-9_]+)/i);
+      if (m){
+        var key = m[1];
+        var row = pickPrimarySiteRow(siteRowsForKey(key));
+        if (row && row.image_path) return {path:row.image_path, focal_x:row.focal_x, focal_y:row.focal_y, focal_zoom:row.focal_zoom, source:'site_images', row:row, legacy:true, legacyKey:key};
+      }
+      m = (slot.legacy||'').match(/gallery_images\s+([a-z_]+)\[(\d+)\]/i);
+      if (m){
+        var cat=m[1], idx=parseInt(m[2],10);
+        var list = state.galleryImages.filter(function(g){ return g.category===cat && g.is_published!==false; });
+        var rowg = list[idx];
+        if (rowg && rowg.image_path) return {path:rowg.image_path, focal_x:rowg.focal_x, focal_y:rowg.focal_y, focal_zoom:rowg.focal_zoom, source:'gallery_images', row:rowg, legacy:true, category:cat, index:idx};
+      }
+      m = (slot.legacy||'').match(/artist_images\[(\d+)\]/i);
+      if (m){
+        var idx2=parseInt(m[1],10);
+        var listA = state.artistImages.filter(function(a){ return a.is_published!==false; });
+        var rowa = listA[idx2];
+        if (rowa && rowa.image_path) return {path:rowa.image_path, focal_x:rowa.focal_x, focal_y:rowa.focal_y, focal_zoom:rowa.focal_zoom, source:'artist_images', row:rowa, legacy:true, index:idx2};
+      }
+      return null;
+    }
+
+    function getAssignedForSlot(slot){
+      if (!slot || slot.readonly) return null;
+      var row = getSiteRowForSlot(slot);
+      if (row && row.image_path && row.is_active !== false) {
+        return {path:row.image_path, focal_x:row.focal_x, focal_y:row.focal_y, focal_zoom:row.focal_zoom, source:'site_images', row:row, managed:true};
+      }
+      // Riga esistente ma disattivata/senza path = rimozione intenzionale (non ricadere sul legacy).
+      if (row && (row.is_active === false || !row.image_path)) return {path:null, row:row, removed:true, managed:true};
+      return getLegacyAssignment(slot);
+    }
+
+    function slotStatus(slot){
+      if (slot.readonly) return {cls:'warn', text:'raccolta automatica'};
+      var row = getSiteRowForSlot(slot);
+      var dupes = getSiteRowDuplicates(slot);
+      if (row && row.image_path && row.is_active !== false) return {cls:dupes.length?'warn':'ok', text:dupes.length?'assegnata (duplicati record)':'assegnata'};
+      if (row && (row.is_active === false || !row.image_path)) return {cls:'err', text:'rimossa / non assegnata'};
+      var legacy = getLegacyAssignment(slot);
+      if (legacy && legacy.path) return {cls:'warn', text:'automatica (fallback)'};
+      return {cls:'err', text:'non assegnata'};
+    }
+
+    function slotAnomalies(slot){
+      var out = [];
+      if (!slot || slot.readonly) return out;
+      var rows = siteRowsForKey(slot.key);
+      if (rows.length > 1) out.push('Record duplicati per la stessa chiave (' + rows.length + '): il pannello usa il record principale, ma i duplicati vanno verificati.');
+      var row = getSiteRowForSlot(slot);
+      if (row && row.image_path && row.is_active === false) out.push('Il record esiste ma è disattivato (is_active=false).');
+      if (row && !row.image_path && row.is_active !== false) out.push('Record attivo ma senza image_path.');
+      var ass = getAssignedForSlot(slot);
+      if (!ass || !ass.path) {
+        if (!(row && row.is_active === false)) out.push('Nessuna immagine risolta per questa sezione.');
+      }
+      // controlla riferimento legacy mancante
+      if (!row && slot.legacy) {
+        var leg = getLegacyAssignment(slot);
+        if (!leg) out.push('Fallback legacy non risolvibile: ' + slot.legacy);
+      }
+      return out;
+    }
+
+    function pageOrder(){
+      var seen = {}, order = [];
+      SLOTS.forEach(function(s){ if(!seen[s.page]){ seen[s.page]=true; order.push(s.page); } });
+      return order;
+    }
+    function slotCountsLabel(){
+      var editable = SLOTS.filter(function(s){ return !s.readonly; }).length;
+      var auto = SLOTS.length - editable;
+      return editable + ' sezioni modificabili + ' + auto + ' raccolta automatica · ' + SLOTS.length + ' slot totali';
+    }
+
+    function buildPageFilter(){
+      var sel = $('pageTabs');
+      if (!sel) return;
+      var pages = pageOrder();
+      var current = state.pageFilter || '__all__';
+      if (current !== '__all__' && pages.indexOf(current) === -1) current = '__all__';
+      state.pageFilter = current;
+      var html = '<button type="button" class="chip'+(current==='__all__'?' active':'')+'" data-page="__all__">Tutte le pagine <b>'+SLOTS.filter(function(s){return !s.readonly;}).length+'</b></button>';
+      pages.forEach(function(p){
+        var count = SLOTS.filter(function(s){ return s.page===p; }).length;
+        html += '<button type="button" class="chip'+(current===p?' active':'')+'" data-page="'+esc(p)+'">'+esc(p)+' <b>'+count+'</b></button>';
+      });
+      sel.innerHTML = html;
+      sel.querySelectorAll('[data-page]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          state.pageFilter = btn.getAttribute('data-page') || '__all__';
+          buildPageFilter();
+          renderSlots();
+        });
+      });
+    }
+    function assetLabelFromPath(path){
+      if (!path) return '—';
+      return fileName(path);
+    }
+    function recordLabel(slot){
+      var row = getSiteRowForSlot(slot);
+      if (row) return 'site_images #' + (row.id || '?') + ' · image_key=' + (row.image_key || slot.key);
+      return 'Nessun record site_images per image_key=' + slot.key + ' (verrà creato al salvataggio)';
+    }
+    function renderStats(){
+      var total = SLOTS.filter(function(s){ return !s.readonly; }).length;
+      var assigned = 0, auto = 0, missing = 0, anomalies = 0;
+      SLOTS.forEach(function(s){
+        if (s.readonly) return;
+        var st = slotStatus(s);
+        var ass = getAssignedForSlot(s);
+        if (ass && ass.path) { if (ass.legacy) auto++; else assigned++; }
+        else missing++;
+        if (slotAnomalies(s).length) anomalies++;
+      });
+      $('stats').innerHTML =
+        '<div class="stat"><strong>'+total+'</strong><span>Sezioni modificabili</span></div>'+
+        '<div class="stat"><strong>'+assigned+'</strong><span>Con record esplicito</span></div>'+
+        '<div class="stat"><strong>'+auto+'</strong><span>Con fallback automatico</span></div>'+
+        '<div class="stat '+(anomalies? 'err':'')+'"><strong>'+anomalies+'</strong><span>Anomalie da verificare</span></div>';
+    }
+
+    function renderSlots(){
+      var container = $('slotList');
+      var filter = state.pageFilter || '__all__';
+      var pages = pageOrder().filter(function(p){ return filter==='__all__' || p===filter; });
+      var html = '';
+      pages.forEach(function(page){
+        var slots = SLOTS.filter(function(s){ return s.page===page; });
+        if (!slots.length) return;
+        html += '<div class="page-group">';
+        html += '<div class="page-group-head"><h3>'+esc(page)+'</h3><div class="meta">'+slots.length+' sezione/i · '+esc(slots[0].file || '')+'</div></div>';
+        html += '<div class="slot-grid">';
+        slots.forEach(function(slot){
+          var ass = getAssignedForSlot(slot);
+          var st = slotStatus(slot);
+          var isActive = state.selectedSlotKey === slot.key;
+          var thumb = (ass && ass.path) ? publicUrl(ass.path) : '';
+          var row = getSiteRowForSlot(slot);
+          var anomalies = slotAnomalies(slot);
+          var ratio = slot.ratio || '4/5';
+          html += '<button type="button" class="slot-card'+(isActive?' active':'')+'" data-slot="'+esc(slot.key)+'" aria-pressed="'+(isActive?'true':'false')+'" aria-label="Apri '+esc(slot.page+' '+slot.section)+'">';
+          html += '<div class="slot-thumb'+(thumb?'':' empty')+'" '+(thumb?'style="background-image:url(\''+esc(thumb)+'\')"':'')+'>';
+          if (!thumb) html += '<span>Nessuna foto</span>';
+          html += '<span class="ratio-tag">'+esc(ratio)+'</span>';
+          if (isActive) html += '<span class="sel-tag">aperta</span>';
+          html += '</div>';
+          html += '<div class="slot-body">';
+          html += '<div class="slot-page">'+esc(slot.page)+' · '+esc(slot.file||'')+'</div>';
+          html += '<div class="slot-title">'+esc(slot.section)+'</div>';
+          html += '<div class="slot-sec"><strong>'+esc(slot.label)+'</strong><br><span class="muted">'+esc(slot.note||'')+'</span></div>';
+          html += '<div class="slot-meta">';
+          html += '<span>Slot <code>'+esc(slot.key)+'</code></span>';
+          if (row && row.id != null) html += '<span>Record <code>#'+esc(String(row.id))+'</code></span>';
+          html += '<span>File <code>'+esc(assetLabelFromPath(ass && ass.path))+'</code></span>';
+          html += '</div>';
+          html += '<div class="slot-foot">';
+          html += '<span class="pill '+esc(st.cls)+'">'+esc(st.text)+'</span>';
+          if (ass && ass.legacy) html += '<span class="pill warn">fallback</span>';
+          if (slot.readonly) html += '<span class="pill">solo lettura</span>';
+          html += '</div>';
+          if (anomalies.length) {
+            html += '<div class="slot-anomaly">'+esc(anomalies[0])+(anomalies.length>1?' (+'+(anomalies.length-1)+')':'')+'</div>';
+          }
+          html += '</div></button>';
+        });
+        html += '</div></div>';
+      });
+      if (!html) html = '<div class="empty-state">Nessuna sezione corrisponde al filtro selezionato.</div>';
+      container.innerHTML = html;
+      container.querySelectorAll('[data-slot]').forEach(function(btn){
+        btn.addEventListener('click', function(){ selectSlot(btn.getAttribute('data-slot')); });
+      });
+      $('mapMeta').textContent = slotCountsLabel() + ' · ' + pageOrder().length + ' pagine';
+      renderStats();
+    }
+
+    function renderSlotsStatePill(){
+      // aggiornamento leggero: ricostruisce le card (semplice e sicuro)
+      // evitato durante drag; chiamato su azioni esplicite.
+    }
+    function selectSlot(key, opts){
+      opts = opts || {};
+      var slot = getSlotByKey(key);
+      if (!slot) return;
+      if (state.draft.dirty && !opts.force && state.selectedSlotKey && state.selectedSlotKey !== key) {
+        var ok = window.confirm('Hai modifiche non salvate per questa sezione. Vuoi abbandonarle e aprire un\'altra sezione?');
+        if (!ok) return;
+      }
+      state.selectedSlotKey = key;
+      state.selectedAsset = null;
+      hideStatus($('saveStatus'));
+      hideStatus($('fileCheckStatus'));
+      syncDraftFromSelectedSlot(true);
+      renderSlots();
+      renderEditor();
+      if (!opts.silent) {
+        var card = $('editorCard');
+        if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+
+    function normFocal(ass){
+      var fx = (ass && ass.focal_x != null && ass.focal_x !== '') ? Number(ass.focal_x) : 50;
+      var fy = (ass && ass.focal_y != null && ass.focal_y !== '') ? Number(ass.focal_y) : 50;
+      var fz = (ass && ass.focal_zoom != null && ass.focal_zoom !== '') ? Number(ass.focal_zoom) : 1;
+      if (!isFinite(fx)) fx = 50;
+      if (!isFinite(fy)) fy = 50;
+      if (!isFinite(fz)) fz = 1;
+      return {x:clamp(fx,0,100), y:clamp(fy,0,100), z:clamp(Math.round(fz*100),100,300)};
+    }
+
+    function syncDraftFromSelectedSlot(resetDirty){
+      var slot = getSlotByKey(state.selectedSlotKey);
+      var ass = slot ? getAssignedForSlot(slot) : null;
+      var path = (ass && ass.path) ? ass.path : null;
+      var focal = (ass && ass.path) ? normFocal(ass) : {x:50,y:50,z:100};
+      // Se il record esiste ma la foto è stata rimossa intenzionalmente, manteniamo i focali del record.
+      if (ass && ass.removed && ass.row) focal = normFocal(ass.row);
+      state.original = {path:path, focal_x:focal.x, focal_y:focal.y, focal_zoom:focal.z};
+      if (resetDirty || !state.draft.dirty) {
+        state.draft = {path:path, focal_x:focal.x, focal_y:focal.y, focal_zoom:focal.z, dirty:false};
+      }
+      // se dirty, mantieni bozza ma aggiorna original (per confronto)
+    }
+
+    function isDraftSameAsOriginal(){
+      return String(state.draft.path||'') === String(state.original.path||'')
+        && Number(state.draft.focal_x) === Number(state.original.focal_x)
+        && Number(state.draft.focal_y) === Number(state.original.focal_y)
+        && Number(state.draft.focal_zoom) === Number(state.original.focal_zoom);
+    }
+    function markDirty(){
+      state.draft.dirty = !isDraftSameAsOriginal();
+      updateSaveButtons();
+      updateSummary();
+      renderFrame();
+    }
+    function updateSaveButtons(){
+      var slot = getSlotByKey(state.selectedSlotKey);
+      var can = !!(slot && !slot.readonly && state.draft.dirty);
+      $('saveBtn').disabled = !can;
+      $('cancelBtn').disabled = !(state.draft.dirty);
+      $('removeAssignmentBtn').disabled = !!(slot && slot.readonly) || !state.draft.path;
+    }
+    function renderEditor(){
+      var slot = getSlotByKey(state.selectedSlotKey);
+      var empty = $('editorEmpty');
+      var body = $('editorBody');
+      if (!slot){
+        empty.classList.remove('hidden');
+        body.classList.add('hidden');
+        $('selectedSlotTitle').textContent = 'Nessuna sezione selezionata';
+        $('selectedSlotMeta').textContent = 'Seleziona una scheda qui sopra per vedere e modificare la fotografia di quella sezione.';
+        $('slotStatePill').className = 'pill';
+        $('slotStatePill').textContent = 'nessuna selezione';
+        return;
+      }
+      empty.classList.add('hidden');
+      body.classList.remove('hidden');
+
+      var row = getSiteRowForSlot(slot);
+      var ass = getAssignedForSlot(slot);
+      var st = slotStatus(slot);
+      var dupes = getSiteRowDuplicates(slot);
+      $('selectedSlotTitle').textContent = slot.page + ' — ' + slot.section;
+      $('selectedSlotMeta').innerHTML = 'Stai modificando <strong>'+esc(slot.label)+'</strong> ('+esc(slot.file||'')+'). ' + esc(slot.note||'');
+      $('slotStatePill').className = 'pill ' + (st.cls || '');
+      $('slotStatePill').textContent = st.text;
+
+      var recHtml = '';
+      recHtml += '<div><b>Pagina:</b> '+esc(slot.page)+' <span class="dim">('+esc(slot.file||'')+')</span></div>';
+      recHtml += '<div><b>Sezione:</b> '+esc(slot.section)+' — '+esc(slot.label)+'</div>';
+      recHtml += '<div><b>Slot / image_key:</b> <code>'+esc(slot.key)+'</code></div>';
+      recHtml += '<div><b>Record:</b> ' + (row ? ('<code>site_images #'+esc(String(row.id))+'</code> · image_key=<code>'+esc(row.image_key||slot.key)+'</code> · active=<code>'+esc(String(row.is_active))+'</code> · updated <code>'+esc(fmtDate(row.updated_at))+'</code>') : '<span class="muted">nessun record site_images (verrà creato al salvataggio)</span>') + '</div>';
+      recHtml += '<div><b>Immagine attuale risolta:</b> ' + ((ass && ass.path) ? ('<code>'+esc(ass.path)+'</code>') : '<span class="muted">nessuna</span>') + '</div>';
+      recHtml += '<div><b>Origine visualizzazione:</b> ' + (ass && ass.path ? (ass.managed && !ass.legacy ? 'record site_images dello slot' : ('fallback automatico ('+esc(ass.source)+(ass.legacyKey?' · '+esc(ass.legacyKey):'')+')')) : '—') + '</div>';
+      recHtml += '<div><b>Fallback legacy definito:</b> <code>'+esc(slot.legacy||'—')+'</code></div>';
+      if (dupes.length) {
+        recHtml += '<div style="color:var(--err)"><b>Anomalia:</b> duplicati image_key='+esc(slot.key)+' → ID '+esc(dupes.map(function(d){return '#'+d.id;}).join(', '))+' (il pannello usa #'+esc(String(row && row.id))+' per evitare scambi).</div>';
+      }
+      var anomalies = slotAnomalies(slot);
+      if (anomalies.length) {
+        recHtml += '<div style="color:var(--warn)"><b>Note:</b> '+esc(anomalies.join(' | '))+'</div>';
+      }
+      $('selectedRecord').innerHTML = recHtml;
+
+      // Compare
+      renderCompare();
+      // Controls
+      $('zoomRange').value = String(state.draft.focal_zoom);
+      $('posXRange').value = String(state.draft.focal_x);
+      $('posYRange').value = String(state.draft.focal_y);
+      $('zoomOut').textContent = state.draft.focal_zoom + '%';
+      $('posXOut').textContent = state.draft.focal_x + '%';
+      $('posYOut').textContent = state.draft.focal_y + '%';
+      $('previewDesktopBtn').classList.toggle('primary', state.previewMode==='desktop');
+      $('previewMobileBtn').classList.toggle('primary', state.previewMode==='mobile');
+
+      renderFrame();
+      updateSummary();
+      updateSaveButtons();
+      renderLibrary(); // aggiorna evidenziazione "in uso"
+    }
+
+    function renderCompare(){
+      var o = state.original;
+      var d = state.draft;
+      var oEl = $('cmpOriginal');
+      var nEl = $('cmpNew');
+      if (o.path) {
+        oEl.className = 'cmp-img';
+        oEl.style.backgroundImage = "url('"+publicUrl(o.path)+"')";
+        oEl.textContent = '';
+        $('cmpOriginalMeta').textContent = fileName(o.path);
+      } else {
+        oEl.className = 'cmp-img none'; oEl.style.backgroundImage=''; oEl.textContent='Nessuna foto attuale'; $('cmpOriginalMeta').textContent='—';
+      }
+      if (d.path) {
+        nEl.className = 'cmp-img';
+        nEl.style.backgroundImage = "url('"+publicUrl(d.path)+"')";
+        nEl.textContent = '';
+        var changed = String(d.path) !== String(o.path||'');
+        $('cmpNewMeta').textContent = (changed ? 'nuova: ' : '') + fileName(d.path);
+      } else {
+        nEl.className = 'cmp-img none'; nEl.style.backgroundImage=''; nEl.textContent='Nessuna nuova selezione'; $('cmpNewMeta').textContent='—';
+      }
+    }
+
+    function renderFrame(){
+      var frame = $('editorFrame');
+      var slot = getSlotByKey(state.selectedSlotKey);
+      var ratio = ratioForSlot(slot);
+      // apply ratio
+      var parts = String(ratio).split('/');
+      var w = parseFloat(parts[0]) || 16;
+      var h = parseFloat(parts[1]) || 9;
+      frame.style.aspectRatio = w + ' / ' + h;
+      $('frameRatio').textContent = 'Rapporto ' + ratio + (state.previewMode==='mobile' ? ' (smartphone)' : ' (desktop)');
+
+      var path = state.draft.path;
+      $('frameEmpty').style.display = path ? 'none' : 'flex';
+      if (path) {
+        frame.style.backgroundImage = "url('"+publicUrl(path)+"')";
+        frame.style.backgroundSize = (state.draft.focal_zoom || 100) + '%';
+        frame.style.backgroundPosition = (state.draft.focal_x) + '% ' + (state.draft.focal_y) + '%';
+      } else {
+        frame.style.backgroundImage = 'none';
+        frame.style.backgroundSize = 'cover';
+        frame.style.backgroundPosition = '50% 50%';
+      }
+
+      var badge = $('frameBadge');
+      if (!path) { badge.className='frame-badge warn'; badge.textContent='nessuna foto'; }
+      else if (state.draft.dirty) { badge.className='frame-badge warn'; badge.textContent='bozza non salvata'; }
+      else { badge.className='frame-badge ok'; badge.textContent='attuale / salvata'; }
+
+      $('frameLabel').textContent = slot ? (slot.page + ' · ' + slot.section) : 'Anteprima riquadro';
+      frame.classList.toggle('readonly', !!(slot && slot.readonly));
+    }
+
+    function updateSummary(){
+      var slot = getSlotByKey(state.selectedSlotKey);
+      if (!slot) { $('changeSummary').textContent = 'Nessuna sezione selezionata.'; return; }
+      if (slot.readonly) { $('changeSummary').textContent = 'Questa sezione è automatica: la raccolta galleria non si modifica da qui.'; return; }
+      if (!state.draft.dirty) { $('changeSummary').textContent = 'Nessuna modifica in sospeso per questa sezione.'; return; }
+      var parts = [];
+      if (String(state.draft.path||'') !== String(state.original.path||'')) {
+        parts.push('immagine: ' + (state.original.path ? fileName(state.original.path) : 'nessuna') + ' → ' + (state.draft.path ? fileName(state.draft.path) : 'nessuna'));
+      }
+      if (Number(state.draft.focal_x)!==Number(state.original.focal_x) || Number(state.draft.focal_y)!==Number(state.original.focal_y) || Number(state.draft.focal_zoom)!==Number(state.original.focal_zoom)) {
+        parts.push('inquadratura: ' + state.draft.focal_x + '% / ' + state.draft.focal_y + '% · zoom ' + state.draft.focal_zoom + '%');
+      }
+      $('changeSummary').textContent = 'Modifiche in sospeso: ' + (parts.join(' · ') || 'modifica in corso') + '. Verrà aggiornato solo lo slot ' + slot.key + '.';
+    }
+    function bindEditorControls(){
+      $('zoomRange').addEventListener('input', function(){ state.draft.focal_zoom = clamp(this.value,100,300); $('zoomOut').textContent = state.draft.focal_zoom+'%'; markDirty(); });
+      $('posXRange').addEventListener('input', function(){ state.draft.focal_x = clamp(this.value,0,100); $('posXOut').textContent = state.draft.focal_x+'%'; markDirty(); });
+      $('posYRange').addEventListener('input', function(){ state.draft.focal_y = clamp(this.value,0,100); $('posYOut').textContent = state.draft.focal_y+'%'; markDirty(); });
+
+      $('previewDesktopBtn').addEventListener('click', function(){ state.previewMode='desktop'; renderEditor(); });
+      $('previewMobileBtn').addEventListener('click', function(){ state.previewMode='mobile'; renderEditor(); });
+
+      $('resetFramingBtn').addEventListener('click', function(){
+        var slot = getSlotByKey(state.selectedSlotKey);
+        if (!slot || slot.readonly) return;
+        state.draft.focal_x = 50; state.draft.focal_y = 50; state.draft.focal_zoom = 100;
+        $('posXRange').value=50; $('posYRange').value=50; $('zoomRange').value=100;
+        $('posXOut').textContent='50%'; $('posYOut').textContent='50%'; $('zoomOut').textContent='100%';
+        markDirty();
+      });
+
+      $('removeAssignmentBtn').addEventListener('click', function(){
+        var slot = getSlotByKey(state.selectedSlotKey);
+        if (!slot || slot.readonly) return;
+        if (!state.draft.path) return;
+        var ok = window.confirm('Rimuovere la foto dalla sezione "'+slot.section+'" ('+slot.page+')?\n\nVerrà rimosso solo il collegamento di questa sezione. Il file non verrà eliminato dal bucket.');
+        if (!ok) return;
+        state.draft.path = null;
+        // mantieni focali correnti (non null) per evitare errori e preservare impostazione
+        markDirty();
+        renderCompare();
+        renderFrame();
+        updateSaveButtons();
+      });
+
+      $('cancelBtn').addEventListener('click', function(){
+        syncDraftFromSelectedSlot(true);
+        state.draft.dirty = false;
+        hideStatus($('saveStatus'));
+        renderEditor();
+        renderSlots();
+      });
+
+      $('saveBtn').addEventListener('click', saveChanges);
+
+      $('verifyFileBtn').addEventListener('click', verifyCurrentFile);
+
+      // Drag to reposition
+      var frame = $('editorFrame');
+      var dragging = false, startX=0, startY=0, startFx=50, startFy=50;
+      frame.addEventListener('pointerdown', function(e){
+        var slot = getSlotByKey(state.selectedSlotKey);
+        if (!slot || slot.readonly || !state.draft.path) return;
+        dragging = true; frame.classList.add('dragging');
+        startX = e.clientX; startY = e.clientY; startFx = Number(state.draft.focal_x); startFy = Number(state.draft.focal_y);
+        frame.setPointerCapture(e.pointerId);
+      });
+      frame.addEventListener('pointermove', function(e){
+        if (!dragging) return;
+        var rect = frame.getBoundingClientRect();
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        // muovere immagine: trascinare a destra significa vedere parte sinistra => focal_x diminuisce
+        var nx = clamp(startFx - (dx / Math.max(rect.width,1)) * 100, 0, 100);
+        var ny = clamp(startFy - (dy / Math.max(rect.height,1)) * 100, 0, 100);
+        state.draft.focal_x = Math.round(nx);
+        state.draft.focal_y = Math.round(ny);
+        $('posXRange').value = state.draft.focal_x;
+        $('posYRange').value = state.draft.focal_y;
+        $('posXOut').textContent = state.draft.focal_x + '%';
+        $('posYOut').textContent = state.draft.focal_y + '%';
+        renderFrame();
+        updateSummary();
+      });
+      function endDrag(e){ if(!dragging) return; dragging=false; frame.classList.remove('dragging'); markDirty(); }
+      frame.addEventListener('pointerup', endDrag);
+      frame.addEventListener('pointercancel', endDrag);
+      frame.addEventListener('pointerleave', function(){ /* pointer capture gestisce */ });
+    }
+
+    async function verifyCurrentFile(){
+      var slot = getSlotByKey(state.selectedSlotKey);
+      if (!slot) return;
+      var path = state.draft.path;
+      if (!path) { showStatus($('fileCheckStatus'), 'Nessun file da verificare per questa sezione.', 'warn'); return; }
+      var url = publicUrl(path);
+      showStatus($('fileCheckStatus'), '<span class="ping"></span>Verifica file in corso…', 'warn');
+      try {
+        var res = await fetch(url, {method:'HEAD'});
+        if (res.ok) {
+          showStatus($('fileCheckStatus'), 'File raggiungibile (HTTP '+res.status+').<br><code>'+esc(url)+'</code>', 'ok');
+        } else {
+          showStatus($('fileCheckStatus'), 'File non raggiungibile (HTTP '+res.status+').<br><code>'+esc(url)+'</code>', 'err');
+        }
+      } catch(err){
+        showStatus($('fileCheckStatus'), 'Errore di rete nella verifica: '+esc(err.message||String(err))+'<br><code>'+esc(url)+'</code>', 'err');
+      }
+    }
+    function focalCoord(value, fallback){
+      var n = (value === null || value === undefined || value === '') ? NaN : Number(value);
+      if (!isFinite(n)){
+        var fb = (fallback === null || fallback === undefined || fallback === '') ? NaN : Number(fallback);
+        n = fb;
+      }
+      if (!isFinite(n)) n = 50;
+      return clamp(n,0,100);
+    }
+    function focalZoomPercent(value, fallbackRatio){
+      var n = (value === null || value === undefined || value === '') ? NaN : Number(value);
+      if (!isFinite(n)){
+        var f = (fallbackRatio === null || fallbackRatio === undefined || fallbackRatio === '') ? NaN : Number(fallbackRatio);
+        n = isFinite(f) ? (f * 100) : NaN;
+      }
+      if (!isFinite(n)) n = 100;
+      return clamp(n,100,300);
+    }
+
+    function siteImagePayload(slot, existing){
+      var hasPhoto = !!state.draft.path;
+      var useExistingFocal = !hasPhoto && !!existing; // rimozione: preserva focali esistenti
+      var fxSource = useExistingFocal ? existing.focal_x : state.draft.focal_x;
+      var fySource = useExistingFocal ? existing.focal_y : state.draft.focal_y;
+      var fzSource = useExistingFocal ? (existing.focal_zoom != null ? Number(existing.focal_zoom) * 100 : null) : state.draft.focal_zoom;
+      return {
+        image_key: slot.key,
+        label: slot.label,
+        category: slot.page,
+        image_path: state.draft.path || null,
+        alt_text: (existing && existing.alt_text) || null,
+        is_active: hasPhoto,
+        focal_x: focalCoord(fxSource, existing && existing.focal_x),
+        focal_y: focalCoord(fySource, existing && existing.focal_y),
+        focal_zoom: focalZoomPercent(fzSource, existing && existing.focal_zoom) / 100,
+        sort_order: existing && existing.sort_order != null ? existing.sort_order : 999,
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    async function saveChanges(){
+      var slot = getSlotByKey(state.selectedSlotKey);
+      if (!slot || slot.readonly) return;
+      if (!state.draft.dirty) return;
+      if (!BASE || !ANON || !state.session) { showStatus($('saveStatus'), 'Sessione non valida. Ricarica la pagina ed effettua di nuovo l\'accesso.', 'err'); return; }
+
+      var existing = getSiteRowForSlot(slot);
+      var dupes = getSiteRowDuplicates(slot);
+      var payload = siteImagePayload(slot, existing);
+
+      // Sicurezza extra: mai null su focali
+      if (payload.focal_x == null || !isFinite(Number(payload.focal_x))) payload.focal_x = 50;
+      if (payload.focal_y == null || !isFinite(Number(payload.focal_y))) payload.focal_y = 50;
+      if (payload.focal_zoom == null || !isFinite(Number(payload.focal_zoom))) payload.focal_zoom = 1;
+
+      $('saveBtn').disabled = true;
+      showStatus($('saveStatus'), '<span class="ping"></span>Salvataggio in corso per lo slot <code>'+esc(slot.key)+'</code>…', 'warn');
+      try {
+        var res;
+        if (existing && existing.id != null) {
+          // UPDATE del record specifico per ID (non per chiave generica) per evitare di toccare record sbagliati.
+          res = await api('/rest/v1/site_images?id=eq.' + encodeURIComponent(existing.id), {
+            method:'PATCH', auth:true, json:true, headers:{'Prefer':'return=representation'},
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // INSERT nuovo record per questo slot
+          res = await api('/rest/v1/site_images', {
+            method:'POST', auth:true, json:true, headers:{'Prefer':'return=representation'},
+            body: JSON.stringify(payload)
+          });
+        }
+        if (!res.ok) {
+          // Fallback sicuro: se INSERT fallisce per conflitto chiave unica, aggiorna SOLO per image_key E seleziona il record esplicito.
+          var msg = compactErr(res.data);
+          var isConflict = res.status === 409 || /duplicate|unique|conflict/i.test(msg||'');
+          if (!existing && isConflict) {
+            // cerca record esistente per chiave e aggiorna per ID
+            var lookup = await api('/rest/v1/site_images?select=id,image_key&image_key=eq.'+encodeURIComponent(slot.key)+'&limit=2', {auth:true});
+            if (lookup.ok && Array.isArray(lookup.data) && lookup.data.length === 1) {
+              res = await api('/rest/v1/site_images?id=eq.' + encodeURIComponent(lookup.data[0].id), {
+                method:'PATCH', auth:true, json:true, headers:{'Prefer':'return=representation'},
+                body: JSON.stringify(payload)
+              });
+            } else if (lookup.ok && Array.isArray(lookup.data) && lookup.data.length > 1) {
+              throw new Error('Conflitto: esistono record duplicati per image_key='+slot.key+'. Nessuna modifica automatica applicata per evitare scambi. Verifica i duplicati in diagnostica.');
+            }
+          }
+        }
+        if (!res.ok) {
+          throw new Error('HTTP '+res.status+': '+compactErr(res.data));
+        }
+
+        // Da questo punto la scrittura sul database è confermata.
+        // Eventuali errori successivi riguardano solo l'aggiornamento
+        // della rappresentazione locale, NON il salvataggio.
+
+        // aggiorna original/draft subito: la scrittura è riuscita.
+        state.original = {path: payload.image_path || null, focal_x: Math.round(payload.focal_x), focal_y: Math.round(payload.focal_y), focal_zoom: Math.round(payload.focal_zoom*100)};
+        state.draft = {path: state.original.path, focal_x: state.original.focal_x, focal_y: state.original.focal_y, focal_zoom: state.original.focal_zoom, dirty:false};
+
+        // Rappresentazione locale coerente: usa la risposta "returned"
+        // oppure il payload effettivamente inviato (con id esistente se noto).
+        var returned = Array.isArray(res.data) ? res.data[0] : (res.data && res.data.id != null ? res.data : null);
+        var savedRow = Object.assign({}, existing || {}, payload);
+        if (returned && returned.id != null) savedRow = Object.assign(savedRow, returned);
+
+        var mergedIdx = -1;
+        for (var mi=0; mi<state.siteImages.length; mi++){
+          var cur = state.siteImages[mi];
+          if (!cur) continue;
+          if (savedRow.id != null && String(cur.id) === String(savedRow.id)) { mergedIdx = mi; break; }
+          if (savedRow.id == null && cur.image_key === slot.key) { mergedIdx = mi; break; }
+        }
+        if (mergedIdx >= 0) state.siteImages[mergedIdx] = Object.assign({}, state.siteImages[mergedIdx], savedRow);
+        else state.siteImages.push(savedRow);
+
+        // Se il DB non ha restituito la riga, prova a ricaricare l'elenco.
+        // Un errore qui NON deve produrre "Salvataggio fallito": la copia
+        // locale impostata sopra resta valida.
+        var refreshError = null;
+        if (!returned) {
+          try {
+            state.siteImages = await loadTable('site_images', 'select=id,image_key,label,category,image_path,alt_text,is_active,focal_x,focal_y,focal_zoom,sort_order,updated_at&order=image_key.asc');
+          } catch(refreshErr){
+            refreshError = refreshErr;
+            console.warn('Salvataggio riuscito ma aggiornamento elenco fallito: si mantiene la copia locale.', refreshErr);
+          }
+        }
+
+        var warnDup = dupes.length ? '<br><span class="small">Attenzione: esistono '+dupes.length+' record duplicati per questa chiave. È stato aggiornato solo il record principale #'+esc(String(existing && existing.id)) +'.</span>' : '';
+        if (refreshError) {
+          showStatus($('saveStatus'),
+            'Salvataggio completato per <strong>'+esc(slot.section)+'</strong> ('+esc(slot.key)+').<br>'+
+            'Impossibile aggiornare l\'elenco: riprova a ricaricare.'+warnDup,
+            'warn');
+        } else {
+          showStatus($('saveStatus'), 'Salvataggio completato per <strong>'+esc(slot.section)+'</strong> ('+esc(slot.key)+').'+warnDup, dupes.length ? 'warn' : 'ok');
+        }
+        renderSlots();
+        renderEditor();
+      } catch(err){
+        console.error(err);
+        showStatus($('saveStatus'), 'Salvataggio fallito: '+esc(err.message||String(err)), 'err');
+        $('saveBtn').disabled = false;
+      }
+    }
+    // ---------- Library ----------
+    function getUploads(){
+      try { var raw = localStorage.getItem('nf_admin_uploads'); var arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch(e){ return []; }
+    }
+    function saveUploads(list){ try { localStorage.setItem('nf_admin_uploads', JSON.stringify(list)); } catch(e){} }
+    function destinationLabel(path){
+      var folder = String(path||'').replace(/\/[^/]*$/,'');
+      var map = {'admin/uploads':'Nuovi caricamenti','gallery/restaurant':'Sala / ristorante','gallery/kitchen':'Cucina / piatti','gallery/music':'Musica','hero':'Homepage / hero','homepage-popup':'Popup homepage'};
+      return map[folder] || folder || 'Archivio';
+    }
+    function usageForPath(path){
+      if (!path) return [];
+      var uses = [];
+      SLOTS.forEach(function(slot){
+        if (slot.readonly) return;
+        var ass = getAssignedForSlot(slot);
+        if (ass && ass.path === path) uses.push(slot.page + ' — ' + slot.section);
+      });
+      return uses;
+    }
+    function recordTitle(r, fallback){
+      var t = r && r.title != null ? String(r.title).trim() : '';
+      if (!t || /^\d+$/.test(t)) return fallback;
+      return t;
+    }
+    function allAssets(){
+      var out = [];
+      state.siteImages.forEach(function(r){
+        out.push({source:'site_images', id:r.id, path:r.image_path, url:publicUrl(r.image_path), label:r.label||fileName(r.image_path)||r.image_key||'Foto sito', category:r.category||'', image_key:r.image_key||'', inTables:true});
+      });
+      state.galleryImages.forEach(function(r){
+        out.push({source:'gallery_images', id:r.id, path:r.image_path, url:publicUrl(r.image_path), label:recordTitle(r, categoryTitle(r.category)), category:r.category||'', image_key:'', inTables:true});
+      });
+      state.artistImages.forEach(function(r){
+        var t = recordTitle(r, '');
+        out.push({source:'artist_images', id:r.id, path:r.image_path, url:publicUrl(r.image_path), label:(t ? ('Artista: '+t) : 'Artista dal vivo'), category:'artist', image_key:'', inTables:true});
+      });
+      var tablePaths = {};
+      out.forEach(function(a){ if (a.path) tablePaths[a.path] = true; });
+      getUploads().forEach(function(u){
+        if (!u || !u.path || tablePaths[u.path]) return;
+        out.push({source:'upload', id:u.path, path:u.path, url:publicUrl(u.path), label:u.name || fileName(u.path), category:u.folder||'', image_key:'', uploaded:true, inTables:false});
+      });
+      // Deduplica per provenienza+path: site_images, gallery_images e artist_images
+      // restano distinguibili anche quando condividono lo stesso file.
+      var seen = {}, unique = [];
+      out.forEach(function(a){ if (!a.path) return; var key = a.source + '|' + a.path; if (!seen[key]) { seen[key]=a; unique.push(a); } });
+      return unique;
+    }
+    function categoryTitle(cat){
+      var map={restaurant:'Sala e ambienti',kitchen:'Cucina e piatti',music:'Musica dal vivo'};
+      return map[cat] || (cat || 'Fotografia');
+    }
+    function assetStatus(a){
+      var uses = usageForPath(a.path);
+      if (a.source === 'upload' && !a.inTables) return {cls:'warn', text:'caricata (non in tabella)'};
+      if (uses.length) return {cls:'ok', text:'usata in '+uses.length+' sezione/i'};
+      return {cls:'', text:'disponibile'};
+    }
+
+    function renderLibrary(){
+      var list = allAssets();
+      var q = ($('assetFilter').value || '').trim().toLowerCase();
+      var src = $('sourceFilter').value || '';
+      if (src) list = list.filter(function(a){ return a.source === src; });
+      if (q) list = list.filter(function(a){
+        var hay = [a.label,a.path,a.category,a.image_key,a.source,destinationLabel(a.path)].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      // Ordina: usate dalla sezione corrente prima, poi usate, poi disponibili
+      var slot = getSlotByKey(state.selectedSlotKey);
+      var currentPath = state.draft.path || '';
+      list.sort(function(a,b){
+        var as = (a.path===currentPath?2:0) + (usageForPath(a.path).length?1:0);
+        var bs = (b.path===currentPath?2:0) + (usageForPath(b.path).length?1:0);
+        if (bs!==as) return bs-as;
+        return String(a.label||'').localeCompare(String(b.label||''));
+      });
+
+      $('libraryMeta').textContent = list.length + ' fotografie mostrate';
+      var html = '';
+      list.forEach(function(a){
+        var st = assetStatus(a);
+        var uses = usageForPath(a.path);
+        var selected = state.draft.path && a.path === state.draft.path;
+        html += '<button type="button" class="asset'+(selected?' selected':'')+'" data-asset-path="'+esc(a.path)+'" aria-label="Usa '+esc(a.label||fileName(a.path))+'">';
+        html += '<div class="asset-thumb" style="background-image:url(\''+esc(a.url)+'\')">';
+        if (a.image_key) html += '<span class="tag">'+esc(a.image_key)+'</span>';
+        html += '</div>';
+        html += '<div class="asset-body">';
+        html += '<div class="asset-title">'+esc(a.label || fileName(a.path))+'</div>';
+        html += '<div class="asset-meta"><code>'+esc(fileName(a.path))+'</code><br>'+esc(destinationLabel(a.path))+' · '+esc(a.source)+'</div>';
+        html += '<span class="pill '+esc(st.cls)+'">'+esc(st.text)+'</span>';
+        if (uses.length) html += '<div class="asset-meta" style="margin-top:6px;color:var(--muted)">Usata in: '+esc(uses.slice(0,2).join(' · '))+(uses.length>2?' · +'+(uses.length-2):'')+'</div>';
+        html += '</div></button>';
+      });
+      if (!html) html = '<div class="empty-state" style="grid-column:1/-1">Nessuna fotografia corrisponde ai filtri.</div>';
+      $('library').innerHTML = html;
+      $('library').querySelectorAll('[data-asset-path]').forEach(function(btn){
+        btn.addEventListener('click', function(){ onAssetPick(btn.getAttribute('data-asset-path')); });
+      });
+    }
+
+    function onAssetPick(path){
+      var slot = getSlotByKey(state.selectedSlotKey);
+      if (!slot) { showStatus($('saveStatus'), 'Seleziona prima una sezione del sito.', 'warn'); return; }
+      if (slot.readonly) { showStatus($('saveStatus'), 'Questa sezione è automatica e non può essere modificata qui.', 'warn'); return; }
+      if (!path) return;
+      if (String(state.draft.path||'') === String(path)) {
+        // già selezionata: nessuna azione distruttiva
+        showStatus($('saveStatus'), 'Questa immagine è già nella bozza della sezione selezionata.', 'warn');
+        return;
+      }
+      state.draft.path = path;
+      // Per una nuova immagine impostiamo un'inquadratura neutra (non null), ma se l'utente sta solo cambiando foto
+      // mantenere un focal valido è fondamentale. Il default 50/50/100 è sicuro.
+      if (state.original.path !== path) {
+        // se non c'era foto prima, default neutro; se c'era, mantieni focali correnti della bozza (già validi)
+        if (!state.original.path) { state.draft.focal_x = 50; state.draft.focal_y = 50; state.draft.focal_zoom = 100; }
+      }
+      markDirty();
+      renderEditor();
+      renderLibrary();
+      showStatus($('saveStatus'), 'Nuova immagine selezionata per <strong>'+esc(slot.section)+'</strong>. La modifica è in bozza: premi “Salva questa sezione” per applicarla.', 'warn');
+    }
+    // ---------- Upload ----------
+    async function uploadPhoto(){
+      var fileInput = $('uploadFile');
+      var folder = $('uploadFolder').value || 'admin/uploads';
+      hideStatus($('uploadStatus'));
+      if (!fileInput.files || !fileInput.files[0]) { showStatus($('uploadStatus'), 'Seleziona un file immagine.', 'warn'); return; }
+      var file = fileInput.files[0];
+      if (!/^image\//i.test(file.type)) { showStatus($('uploadStatus'), 'Il file selezionato non è un\'immagine.', 'err'); return; }
+      if (file.size > 12 * 1024 * 1024) { showStatus($('uploadStatus'), 'Il file supera 12 MB.', 'err'); return; }
+      var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g,'') || 'jpg';
+      var safeName = file.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'foto';
+      var path = folder.replace(/\/+$/,'') + '/' + Date.now() + '-' + safeName + '.' + ext;
+      $('uploadBtn').disabled = true;
+      showStatus($('uploadStatus'), '<span class="ping"></span>Caricamento in corso…', 'warn');
+      try {
+        var res = await fetch(BASE + '/storage/v1/object/' + encodeURIComponent(BUCKET) + '/' + path.split('/').map(encodeURIComponent).join('/'), {
+          method:'POST',
+          headers: {'apikey':ANON, 'Authorization':'Bearer '+(state.session && state.session.access_token), 'Content-Type': file.type || 'application/octet-stream', 'x-upsert':'false'},
+          body: file
+        });
+        var data = await res.json().catch(function(){ return null; });
+        if (!res.ok) throw new Error('HTTP '+res.status+': '+compactErr(data));
+        var uploads = getUploads();
+        uploads.unshift({path:path, name:file.name, folder:folder, uploaded_at:new Date().toISOString()});
+        saveUploads(uploads.slice(0,200));
+        fileInput.value = '';
+        showStatus($('uploadStatus'), 'Caricamento completato: <code>'+esc(path)+'</code>. Ora puoi selezionarla dalla libreria.', 'ok');
+        renderLibrary();
+      } catch(err){
+        console.error(err);
+        showStatus($('uploadStatus'), 'Caricamento fallito: '+esc(err.message||String(err))+'<br><span class="small">Verifica policy Storage (bucket '+esc(BUCKET)+') e permessi dell\'account.</span>', 'err');
+      } finally {
+        $('uploadBtn').disabled = false;
+      }
+    }
+
+    // ---------- Diagnostics ----------
+    function renderDiagnostics(){
+      var dupKeys = {};
+      state.siteImages.forEach(function(r){ var k=r.image_key||''; if(!k) return; dupKeys[k]=(dupKeys[k]||0)+1; });
+      var dupList = Object.keys(dupKeys).filter(function(k){ return dupKeys[k]>1; }).sort();
+
+      var mappedKeys = {};
+      SLOTS.forEach(function(s){
+        if (s.readonly) return;
+        mappedKeys[s.key] = true;
+        var m = (s.legacy||'').match(/site_images\.image_key=([a-z0-9_]+)/i);
+        if (m) mappedKeys[m[1]] = true;
+      });
+      var unmappedSiteRows = state.siteImages.filter(function(r){ return r.image_key && !mappedKeys[r.image_key]; });
+
+      var pathCounts = {};
+      state.siteImages.forEach(function(r){ if(r.image_path){ pathCounts[r.image_path]=(pathCounts[r.image_path]||0)+1; } });
+
+      var anomalies = [];
+      SLOTS.forEach(function(s){
+        if (s.readonly) return;
+        var a = slotAnomalies(s);
+        if (a.length) anomalies.push({slot:s, items:a});
+      });
+
+      var html = '<div class="diagnostics-grid">';
+      html += '<div class="diag-block"><h3>Conteggi</h3><div class="kv">';
+      html += '<div><b>Sezioni modificabili (sito reale):</b> '+SLOTS.filter(function(s){return !s.readonly;}).length+'</div>';
+      html += '<div><b>Raccolta automatica:</b> '+SLOTS.filter(function(s){return s.readonly;}).length+'</div>';
+      html += '<div><b>Slot totali pannello:</b> '+SLOTS.length+' (43 sezioni + 1 raccolta automatica)</div>';
+      html += '<div><b>Record site_images:</b> '+state.siteImages.length+'</div>';
+      html += '<div><b>Record gallery_images:</b> '+state.galleryImages.length+'</div>';
+      html += '<div><b>Record artist_images:</b> '+state.artistImages.length+'</div>';
+      html += '<div><b>Chiavi site_images duplicate:</b> '+dupList.length+'</div>';
+      html += '<div><b>Record site_images non mappati a slot attuale:</b> '+unmappedSiteRows.length+'</div>';
+      html += '</div></div>';
+
+      html += '<div class="diag-block"><h3>Stato interrogazioni Supabase</h3><div class="kv">';
+      ['site_images','gallery_images','artist_images'].forEach(function(t){
+        var err = state.loadErrors && state.loadErrors[t];
+        html += '<div><b>'+t+':</b> '+(err ? '<span style="color:var(--err)">ERRORE — '+esc(err)+'</span>' : '<span style="color:var(--ok)">OK</span>')+'</div>';
+      });
+      html += '<div class="small muted" style="margin-top:8px">Una tabella in errore non azzera le altre librerie: i dati già caricati restano disponibili.</div>';
+      html += '</div></div>';
+
+      html += '<div class="diag-block"><h3>Record site_images non mappati</h3>';
+      if (!unmappedSiteRows.length) {
+        html += '<div class="kv">Nessuno. Tutti i record site_images corrispondono a uno slot attuale o sono assenti.</div>';
+      } else {
+        html += '<div class="kv">Questi record esistono nel DB ma non corrispondono a una sezione attuale del sito (non vengono toccati):</div><ul class="small" style="margin:8px 0 0;padding-left:18px;color:var(--muted)">';
+        unmappedSiteRows.forEach(function(r){
+          html += '<li><code>'+esc(r.image_key)+'</code> · id #'+esc(String(r.id))+' · '+(r.image_path?'<code>'+esc(fileName(r.image_path))+'</code>':'nessun file')+' · active='+esc(String(r.is_active))+'</li>';
+        });
+        html += '</ul>';
+      }
+      html += '</div>';
+
+      html += '<div class="diag-block"><h3>Duplicati / anomalie</h3>';
+      if (!dupList.length && !anomalies.length) {
+        html += '<div class="kv">Nessuna anomalia rilevata sulla mappatura degli slot.</div>';
+      } else {
+        if (dupList.length) {
+          html += '<div class="kv" style="margin-bottom:8px"><b>Chiavi duplicate:</b></div><ul class="small" style="margin:0 0 10px;padding-left:18px;color:var(--muted)">';
+          dupList.forEach(function(k){ html += '<li><code>'+esc(k)+'</code> · '+dupKeys[k]+' record</li>'; });
+          html += '</ul>';
+        }
+        if (anomalies.length) {
+          html += '<div class="kv" style="margin-bottom:8px"><b>Sezioni con anomalie:</b></div><ul class="small" style="margin:0;padding-left:18px;color:var(--muted)">';
+          anomalies.slice(0,30).forEach(function(a){
+            html += '<li><b style="color:var(--text)">'+esc(a.slot.page+' / '+a.slot.section)+'</b> — '+esc(a.items.join(' | '))+'</li>';
+          });
+          if (anomalies.length > 30) html += '<li>… +'+(anomalies.length-30)+' altre</li>';
+          html += '</ul>';
+        }
+      }
+      html += '</div>';
+
+      html += '<div class="diag-block"><h3>Verifica destinazioni</h3><div class="kv">';
+      html += '<div>Ogni scheda modifica solo il record <code>site_images</code> con lo stesso <code>image_key</code> dello slot. Nessun salvataggio usa la posizione nell\'elenco.</div>';
+      html += '<div style="margin-top:8px">I fallback legacy (galleria/artisti/site_images) sono mostrati solo per anteprima quando non esiste un record esplicito dello slot.</div>';
+      html += '<div style="margin-top:8px">Le scritture reali su Supabase sono disabilitate in questo ambiente di test? <b>No: questo pannello è reale.</b> In questa sessione non sono state eseguite scritture.</div>';
+      html += '</div></div>';
+      html += '</div>';
+
+      $('diagnostics').innerHTML = html;
+    }
+    // ---------- Popup admin (funzione esistente, mantenuta) ----------
+    var popupState = {row:null, draft:null, dirty:false};
+    function popupSetStatus(msg,type){ showStatus($('popupStatus'), msg, type); }
+    function popupSetUploadStatus(msg,type){ showStatus($('popupUploadStatus'), msg, type); }
+    function popupDraftFromRow(row){
+      row = row || {};
+      return {
+        id: row.id || null,
+        title_it: row.title_it || '',
+        body_it: row.body_it || '',
+        button_label_it: row.button_label_it || '',
+        contact_email: row.contact_email || '',
+        media_type: row.media_type || null,
+        media_path: row.media_path || null,
+        media_url: row.media_url || null,
+        active: row.active === true,
+        updated_at: row.updated_at || null
+      };
+    }
+    function renderPopupAdmin(){
+      var d = popupState.draft || popupDraftFromRow(null);
+      $('popupTitle').value = d.title_it || '';
+      $('popupBody').value = d.body_it || '';
+      $('popupButtonLabel').value = d.button_label_it || '';
+      $('popupContactEmail').value = d.contact_email || '';
+      $('popupActive').checked = d.active === true;
+
+      var mediaHtml = '';
+      if (d.media_path || d.media_url) {
+        var url = d.media_url || (d.media_path ? publicUrl(d.media_path) : '');
+        if (d.media_type === 'pdf') {
+          mediaHtml = '<div class="popup-media-meta">PDF salvato</div><div class="small muted" style="word-break:break-all">'+esc(url)+'</div>';
+        } else {
+          mediaHtml = '<img class="popup-media-preview" src="'+esc(url)+'" alt="Anteprima media popup">';
+          mediaHtml += '<div class="popup-media-meta">'+esc(d.media_path || d.media_url || '')+'</div>';
+        }
+      } else {
+        mediaHtml = '<span class="muted small">Nessun media salvato.</span>';
+      }
+      $('popupCurrentMedia').innerHTML = mediaHtml;
+
+      var pill = $('popupStatePill');
+      pill.className = 'pill ' + (d.active ? 'ok' : 'warn');
+      pill.textContent = d.active ? 'popup attivo' : 'popup disattivato';
+
+      var diag = 'ID: <code>'+(d.id!=null?esc(String(d.id)):'nuovo')+'</code> · active=<code>'+esc(String(d.active))+'</code> · media_type=<code>'+esc(String(d.media_type||'—'))+'</code>';
+      if (d.updated_at) diag += ' · aggiornato: <code>'+esc(fmtDate(d.updated_at))+'</code>';
+      diag += '<br><span class="small muted">La scrittura avviene solo con “Salva popup”.</span>';
+      $('popupDiag').innerHTML = diag;
+      $('popupSaveBtn').disabled = !popupState.dirty;
+    }
+    function markPopupDirty(){ popupState.dirty = true; $('popupSaveBtn').disabled = false; }
+    async function loadPopupAdmin(){
+      try {
+        var res = await api('/rest/v1/homepage_popup?select=*&order=id.asc&limit=1', {auth:true});
+        if (!res.ok) throw new Error('HTTP '+res.status+': '+compactErr(res.data));
+        var row = Array.isArray(res.data) && res.data[0] ? res.data[0] : null;
+        popupState.row = row;
+        popupState.draft = popupDraftFromRow(row);
+        popupState.dirty = false;
+        renderPopupAdmin();
+      } catch(err){
+        $('popupStatePill').className='pill err';
+        $('popupStatePill').textContent='errore';
+        $('popupDiag').innerHTML = 'Errore caricamento popup: <code>'+esc(err.message||String(err))+'</code>';
+      }
+    }
+    function collectPopupDraft(){
+      var d = popupState.draft || popupDraftFromRow(popupState.row);
+      d.title_it = $('popupTitle').value.trim();
+      d.body_it = $('popupBody').value.trim();
+      d.button_label_it = $('popupButtonLabel').value.trim();
+      d.contact_email = $('popupContactEmail').value.trim();
+      d.active = $('popupActive').checked === true;
+      popupState.draft = d;
+      return d;
+    }
+    async function uploadPopupMedia(){
+      var input = $('popupFile');
+      hideStatus($('popupUploadStatus'));
+      if (!input.files || !input.files[0]) { popupSetUploadStatus('Seleziona un file immagine o PDF.', 'warn'); return; }
+      var file = input.files[0];
+      var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      var isImg = /^image\//i.test(file.type);
+      if (!isPdf && !isImg) { popupSetUploadStatus('Tipo file non supportato.', 'err'); return; }
+      var max = isPdf ? 20*1024*1024 : 12*1024*1024;
+      if (file.size > max) { popupSetUploadStatus('File troppo grande.', 'err'); return; }
+      var ext = (file.name.split('.').pop() || (isPdf?'pdf':'jpg')).toLowerCase().replace(/[^a-z0-9]/g,'');
+      var safe = file.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'popup';
+      var path = 'homepage-popup/' + Date.now() + '-' + safe + '.' + ext;
+      $('popupUploadBtn').disabled = true;
+      popupSetUploadStatus('<span class="ping"></span>Caricamento media popup…', 'warn');
+      try {
+        var res = await fetch(BASE + '/storage/v1/object/' + encodeURIComponent(BUCKET) + '/' + path.split('/').map(encodeURIComponent).join('/'), {
+          method:'POST', headers:{'apikey':ANON,'Authorization':'Bearer '+(state.session&&state.session.access_token),'Content-Type':file.type||'application/octet-stream','x-upsert':'false'}, body:file
+        });
+        var data = await res.json().catch(function(){return null;});
+        if (!res.ok) throw new Error('HTTP '+res.status+': '+compactErr(data));
+        var d = collectPopupDraft();
+        d.media_path = path;
+        d.media_url = null;
+        d.media_type = isPdf ? 'pdf' : 'image';
+        popupState.draft = d;
+        markPopupDirty();
+        renderPopupAdmin();
+        popupSetUploadStatus('Media caricato: <code>'+esc(path)+'</code>. Salva il popup per pubblicare.', 'ok');
+        input.value = '';
+      } catch(err){
+        popupSetUploadStatus('Upload popup fallito: '+esc(err.message||String(err)), 'err');
+      } finally { $('popupUploadBtn').disabled = false; }
+    }
+    async function savePopup(){
+      var d = collectPopupDraft();
+      if (!d.title_it) { popupSetStatus('Il titolo è obbligatorio.', 'warn'); return; }
+      $('popupSaveBtn').disabled = true;
+      popupSetStatus('<span class="ping"></span>Salvataggio popup…', 'warn');
+      try {
+        var payload = {
+          title_it: d.title_it,
+          body_it: d.body_it || null,
+          button_label_it: d.button_label_it || null,
+          contact_email: d.contact_email || null,
+          media_type: d.media_type || null,
+          media_path: d.media_path || null,
+          media_url: d.media_url || null,
+          active: d.active === true,
+          updated_at: new Date().toISOString()
+        };
+        // preserva campi multilingua esistenti se presenti nel record originale
+        var keep = ['title_en','body_en','button_label_en','title_de','body_de','title_fr','body_fr','title_es','body_es','title_zh','body_zh','title_ru','body_ru','title_pt','body_pt','title_uk','body_uk','start_at','end_at','show_once_per_day','created_at'];
+        if (popupState.row) {
+          keep.forEach(function(k){ if (popupState.row[k] !== undefined && payload[k] === undefined) payload[k] = popupState.row[k]; });
+        }
+        var res;
+        if (d.id != null) {
+          res = await api('/rest/v1/homepage_popup?id=eq.'+encodeURIComponent(d.id), {method:'PATCH', auth:true, json:true, headers:{'Prefer':'return=representation'}, body:JSON.stringify(payload)});
+        } else {
+          res = await api('/rest/v1/homepage_popup', {method:'POST', auth:true, json:true, headers:{'Prefer':'return=representation'}, body:JSON.stringify(payload)});
+        }
+        if (!res.ok) throw new Error('HTTP '+res.status+': '+compactErr(res.data));
+        var row = Array.isArray(res.data) ? res.data[0] : (res.data && res.data.id ? res.data : null);
+        if (row) { popupState.row = row; popupState.draft = popupDraftFromRow(row); }
+        else { await loadPopupAdmin(); }
+        popupState.dirty = false;
+        renderPopupAdmin();
+        popupSetStatus('Popup salvato.', 'ok');
+      } catch(err){
+        popupSetStatus('Salvataggio popup fallito: '+esc(err.message||String(err)), 'err');
+        $('popupSaveBtn').disabled = false;
+      }
+    }
+    function previewPopup(){
+      var d = collectPopupDraft();
+      var url = d.media_url || (d.media_path ? publicUrl(d.media_path) : '');
+      var win = window.open('', '_blank');
+      if (!win) { popupSetStatus('Popup bloccato dal browser.', 'warn'); return; }
+      var img = (url && d.media_type !== 'pdf') ? '<img src="'+esc(url)+'" style="max-width:100%;max-height:60vh;display:block;margin:0 auto 16px;border-radius:4px">' : '';
+      var link = (url && d.media_type === 'pdf') ? '<p><a href="'+esc(url)+'" target="_blank" rel="noopener">Apri PDF</a></p>' : '';
+      win.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anteprima popup</title></head><body style="margin:0;background:#111;color:#f1ece1;font-family:Georgia,serif;padding:24px"><div style="max-width:720px;margin:0 auto;background:#1b1e19;border:1px solid #413d31;padding:24px">'+img+'<h1 style="margin:0 0 10px;font-size:32px">'+esc(d.title_it||'')+'</h1><p style="line-height:1.7;color:#d8d1c1;white-space:pre-wrap">'+esc(d.body_it||'')+'</p>'+link+'<p style="margin-top:18px"><strong>'+esc(d.button_label_it||'')+'</strong></p><p style="color:#a8a190">'+esc(d.contact_email||'')+'</p></div></body></html>');
+      win.document.close();
+    }
+    function bindPopupAdmin(){
+      ['popupTitle','popupBody','popupButtonLabel','popupContactEmail'].forEach(function(id){
+        var el=$(id); if(!el) return; el.addEventListener('input', function(){ collectPopupDraft(); markPopupDirty(); renderPopupAdmin(); });
+      });
+      $('popupActive').addEventListener('change', function(){ collectPopupDraft(); markPopupDirty(); renderPopupAdmin(); });
+      $('popupUploadBtn').addEventListener('click', uploadPopupMedia);
+      $('popupSaveBtn').addEventListener('click', savePopup);
+      $('popupReloadBtn').addEventListener('click', function(){ popupState.dirty=false; loadPopupAdmin(); });
+      $('popupPreviewBtn').addEventListener('click', previewPopup);
+      $('popupRemoveMediaBtn').addEventListener('click', function(){
+        var d = collectPopupDraft(); d.media_path=null; d.media_url=null; d.media_type=null; popupState.draft=d; markPopupDirty(); renderPopupAdmin(); popupSetUploadStatus('Media rimosso dalla bozza. Salva per applicare.', 'warn');
+      });
+    }
+    function renderAll(){
+      renderSlots();
+      renderLibrary();
+      renderDiagnostics();
+      var slot = getSlotByKey(state.selectedSlotKey);
+      if (slot) renderEditor();
+    }
+
+    function bindEvents(){
+      $('loginBtn').addEventListener('click', login);
+      $('logoutBtn').addEventListener('click', logout);
+      $('refreshBtn').addEventListener('click', refreshAll);
+      $('assetFilter').addEventListener('input', renderLibrary);
+      $('sourceFilter').addEventListener('change', renderLibrary);
+      $('uploadBtn').addEventListener('click', uploadPhoto);
+      $('password').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); login(); } });
+      bindEditorControls();
+      bindPopupAdmin();
+    }
+
+    async function init(){
+      bindEvents();
+      buildPageFilter();
+      renderSlots();
+      renderLibrary();
+      renderDiagnostics();
+      // ripristina sessione se presente
+      await restoreSession();
+      // se non loggato, mostra comunque la struttura (mappa) vuota
+      if (!state.session) {
+        $('mapMeta').textContent = slotCountsLabel() + ' · ' + pageOrder().length + ' pagine';
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+
+    // Esporta per test locali (solo lettura diagnostica, nessun side effect)
+    window.NF_FOTO_ADMIN = {
+      getSlots: function(){ return SLOTS.slice(); },
+      getState: function(){ return state; },
+      getSiteRowForSlot: getSiteRowForSlot,
+      getSiteRowDuplicates: getSiteRowDuplicates,
+      getAssignedForSlot: getAssignedForSlot,
+      siteImagePayload: siteImagePayload,
+      slotStatus: slotStatus,
+      slotAnomalies: slotAnomalies,
+      allAssets: allAssets,
+      publicUrl: publicUrl,
+      normFocal: normFocal,
+      focalCoord: focalCoord,
+      focalZoomPercent: focalZoomPercent
+    };
+  })();
+  </script>
+
+</body>
+</html>

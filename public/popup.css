@@ -1,0 +1,59 @@
+/* ============================================================
+   NOTE FIORENTINE — POPUP PROMOZIONALE
+   Stili condivisi tra sito pubblico e anteprima nel pannello admin.
+   Le variabili sono scoped su .nf-popup per avere lo stesso aspetto
+   anche quando il file viene caricato nell'admin, che usa palette proprie.
+   ============================================================ */
+.nf-popup{
+  --paper:#f2eee6;--ink:#1d2927;--muted:#5a635c;--red:#b04630;--lime:#d5dc8c;
+  --sans:'DM Sans',Arial,sans-serif;--serif:'Playfair Display',Georgia,serif;--mono:'DM Mono',monospace;
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  padding:clamp(12px,3vw,34px)
+}
+html.nf-popup-open,body.nf-popup-open{overflow:hidden}
+.nf-popup-backdrop{position:absolute;inset:0;background:rgba(10,21,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.nf-popup-panel{position:relative;z-index:1;width:min(980px,100%);max-height:min(92vh,920px);display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink);border:1px solid rgba(213,220,140,.55);box-shadow:0 30px 90px rgba(0,0,0,.4);outline:0}
+.nf-popup-close{position:absolute;top:12px;right:12px;z-index:5;width:50px;height:50px;min-width:50px;min-height:50px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);background:rgba(23,35,33,.94);color:#fff;font:26px/1 var(--sans);cursor:pointer;padding:0}
+.nf-popup-close:hover{background:var(--red);border-color:var(--red)}
+.nf-popup-close:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 9px var(--ink)}
+.nf-popup-inner{display:grid;grid-template-columns:1.05fr .95fr;overflow:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nf-popup-inner.no-media{grid-template-columns:1fr}
+.nf-popup-media{background:#162626;min-height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nf-popup-media img{display:block;width:100%;height:100%;max-height:min(84vh,800px);object-fit:contain;background:#162626}
+.nf-popup-body{padding:clamp(32px,5vw,66px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.nf-popup-inner.no-media .nf-popup-body{padding-top:calc(clamp(32px,5vw,66px) + 42px)}
+.nf-popup-kicker{margin:0 0 16px;font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.nf-popup-title{margin:0;font:clamp(38px,4.6vw,64px)/.96 var(--serif);font-weight:500;letter-spacing:-.045em;overflow-wrap:anywhere}
+.nf-popup-text{margin:22px 0 0;font:14px/1.85 var(--sans);color:var(--muted);max-width:46ch;overflow-wrap:anywhere}
+.nf-popup-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;align-self:flex-start;margin-top:30px;padding:15px 18px;background:var(--red);color:#fff;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:48px}
+.nf-popup-cta:hover{background:var(--ink)}
+.nf-popup-cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nf-popup-cta span{font-size:17px;line-height:1}
+.nf-popup-media.is-pdf{display:block;padding:clamp(24px,4vw,46px)}
+.nf-popup-pdf{display:flex;align-items:center;gap:18px;background:rgba(242,238,230,.08);border:1px solid rgba(213,220,140,.3);padding:22px}
+.nf-popup-pdf-badge{display:grid;place-items:center;flex:0 0 auto;width:64px;height:78px;border:1px solid var(--lime);color:var(--lime);font:11px var(--mono);letter-spacing:.12em}
+.nf-popup-pdf-meta{display:flex;flex-direction:column;gap:6px;min-width:0}
+.nf-popup-pdf-meta strong{color:#f3eee5;font:15px/1.4 var(--sans);font-weight:600;overflow-wrap:anywhere}
+.nf-popup-pdf-meta span{font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#aab5ad}
+.nf-popup-pdf-open{display:inline-flex;align-items:center;margin-top:18px;padding:13px 16px;background:var(--lime);color:var(--ink);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:44px}
+.nf-popup-pdf-open:hover{background:#fff}
+.nf-popup-pdf-open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.nf-popup-panel{animation:nf-popup-in .2s ease-out}.nf-popup-backdrop{animation:nf-popup-fade .2s ease-out}}
+@keyframes nf-popup-in{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes nf-popup-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+  .nf-popup{padding:0;align-items:flex-end}
+  .nf-popup-backdrop{background:rgba(10,21,20,.82);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nf-popup-panel{width:100%;max-height:94vh;max-height:94dvh;border-left:0;border-right:0;border-bottom:0}
+  .nf-popup-inner{grid-template-columns:1fr}
+  .nf-popup-media{min-height:0;max-height:46vh;max-height:46dvh}
+  .nf-popup-media img{max-height:46vh;max-height:46dvh;width:100%;height:auto;object-fit:contain}
+  .nf-popup-body{padding:26px 22px 34px;padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+  .nf-popup-inner.no-media .nf-popup-body{padding-top:68px}
+  .nf-popup-title{font-size:clamp(34px,10vw,48px)}
+  .nf-popup-text{font-size:14px;line-height:1.7;margin-top:16px}
+  .nf-popup-cta{width:100%;margin-top:24px}
+  .nf-popup-media.is-pdf{padding:18px}
+  .nf-popup-pdf{padding:16px;gap:14px}
+  .nf-popup-pdf-badge{width:52px;height:64px;font-size:10px}
+}
